@@ -1,6 +1,6 @@
 ;;; nordic.el --- Local-first research notebook for scientists  -*- lexical-binding: t; -*-
 
-;; Author: Nano
+;; Author: Aurora Ember Cyber Bio Lab
 ;; Version: 0.1
 ;; Package-Requires: ((emacs "28.1"))
 ;; Keywords: notes, research, org, local-first

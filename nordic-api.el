@@ -1,6 +1,6 @@
 ;;; nordic-api.el --- HTTP client for nordiclab.app  -*- lexical-binding: t; -*-
 
-;; Author: Nano
+;; Author: Aurora Ember Cyber Bio Lab
 ;; Version: 0.1
 ;; Package-Requires: ((emacs "28.1"))
 

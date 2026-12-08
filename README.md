@@ -73,3 +73,7 @@ The suite uses a temporary vault and a fake HTTP function — no network, no cre
 - `nordic-publish.el` — job submission and polling
 - `nordic-team.el` — Git/Magit sync and PI notes
 - `nordic-tests.el` — ERT suite
+
+## Author and licence
+
+Aurora Ember Cyber Bio Lab. Licensed under the MIT License — see `LICENSE`.

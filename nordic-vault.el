@@ -1,6 +1,6 @@
 ;;; nordic-vault.el --- Local research vault for Nordic  -*- lexical-binding: t; -*-
 
-;; Author: Nano
+;; Author: Aurora Ember Cyber Bio Lab
 ;; Version: 0.1
 ;; Package-Requires: ((emacs "28.1"))
 ;; Keywords: notes, research, org
