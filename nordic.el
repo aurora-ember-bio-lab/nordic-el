@@ -150,16 +150,18 @@
       (message "Nordic: login failed (HTTP %s)"
                (plist-get response :status)))))
 
-(defun nordic-billing (module)
-  "Open a Stripe Checkout page for MODULE in the browser."
-  (interactive (list (completing-read "Module: " '("search" "publish" "team")
-                                      nil t nil nil "search")))
-  (let ((response (nordic-api-checkout module)))
+(defun nordic-billing (pack-id)
+  "Open a Stripe Checkout page for article PACK-ID (20/50/100 articles)."
+  (interactive (list (completing-read "Article pack: "
+                                      '("articles-20" "articles-50" "articles-100")
+                                      nil t nil nil "articles-20")))
+  (let ((response (nordic-api-request "POST" "/api/create-topup-session"
+                                      (list (cons "packId" pack-id)))))
     (let ((url (and (plist-get response :data)
                     (gethash "url" (plist-get response :data)))))
       (if url
           (progn (browse-url url)
-                 (message "Nordic: checkout opened for %s" module))
+                 (message "Nordic: checkout opened for %s" pack-id))
         (message "Nordic: checkout failed (HTTP %s)"
                  (plist-get response :status))))))
 

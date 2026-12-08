@@ -27,7 +27,9 @@ In Doom Emacs, put this in `~/.doom.d/packages.el` (or `config.el`) and bind the
 | `C-c n f` | `nordic-parse-search` | Literature search across arXiv, OpenAlex, PubMed, Europe PMC, Crossref; caches results locally |
 | `C-c n F` | `nordic-parse-fulltext` | Fetch JATS XML by PMCID, LaTeX source link by arXiv ID or OA PDF link by DOI; saves a structured Org note |
 | `C-c n l` | `nordic-login` | Sign in to nordiclab.app (stores a PAT via auth-source) |
-| `C-c n b` | `nordic-billing` | Open Stripe Checkout for a module |
+| `C-c n b` | `nordic-billing` | Buy an article pack (20/50/100) via Stripe Checkout; credits are granted by the webhook |
+
+Paid: uncached topic search and full-text retrieval (1 credit each). Free: cache hits and all local notebook import operations.
 | `C-c n p` | `nordic-publish-current` | Submit a publication job (background polling) |
 | `C-c n t` | `nordic-team-sync-current` | Git pull --rebase + push |
 | `C-c n r` | `nordic-review-note-current` | Add a PI margin note (stripped on publish) |
