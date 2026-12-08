@@ -1,0 +1,147 @@
+;;; nordic.el --- Local-first research notebook for scientists  -*- lexical-binding: t; -*-
+
+;; Author: Nano
+;; Version: 0.1
+;; Package-Requires: ((emacs "28.1"))
+;; Keywords: notes, research, org, local-first
+
+;;; Commentary:
+
+;; Nordic is a free, local Org-mode notebook for researchers.  Notes, sources,
+;; BibTeX and drafts live in ~/nordic.  Paid server modules (search, publish,
+;; team) are opt-in and cost-visible.  See README.md.
+
+;;; Code:
+
+(require 'nordic-vault)
+(require 'nordic-api)
+(require 'nordic-publish)
+(require 'nordic-team)
+
+(defgroup nordic nil
+  "Local-first research notebook."
+  :group 'applications)
+
+(defvar nordic-prefix-map
+  (make-sparse-keymap)
+  "Prefix keymap for Nordic commands.")
+
+(defvar nordic-mode-map
+  (let ((map (make-sparse-keymap)))
+    (define-prefix-command 'nordic-prefix-map)
+    (define-key map (kbd "C-c n") 'nordic-prefix-map)
+    map)
+  "Keymap for `nordic-mode'.")
+
+(define-key nordic-prefix-map "c" #'nordic-create-project)
+(define-key nordic-prefix-map "o" #'nordic-open-project)
+(define-key nordic-prefix-map "n" #'nordic-new-note)
+(define-key nordic-prefix-map "s" #'nordic-search-notes)
+(define-key nordic-prefix-map "f" #'nordic-parse-search)
+(define-key nordic-prefix-map "l" #'nordic-login)
+(define-key nordic-prefix-map "b" #'nordic-billing)
+(define-key nordic-prefix-map "p" #'nordic-publish-current)
+(define-key nordic-prefix-map "t" #'nordic-team-sync-current)
+(define-key nordic-prefix-map "r" #'nordic-review-note-current)
+
+;;;###autoload
+(define-minor-mode nordic-mode
+  "Minor mode providing the Nordic notebook commands under C-c n."
+  :global t
+  :lighter " Nordic")
+
+(defun nordic--project ()
+  "Return the current project slug or prompt for one."
+  (or nordic-current-project
+      (setq nordic-current-project (read-string "Project slug: "))))
+
+(defun nordic-create-project (slug title)
+  "Create a new study project SLUG with TITLE."
+  (interactive "sProject slug: \nsTitle: ")
+  (nordic-vault-create-project slug title)
+  (message "Nordic: project %s created" slug))
+
+(defun nordic-open-project (slug)
+  "Open the index note of project SLUG."
+  (interactive (list (completing-read "Project: " (nordic-vault-projects))))
+  (setq nordic-current-project slug)
+  (find-file (expand-file-name "notes/index.org"
+                               (nordic-vault-project-dir slug))))
+
+(defun nordic-new-note (name template)
+  "Create a note NAME from TEMPLATE in the current project."
+  (interactive (list (read-string "Note name: ")
+                     (completing-read "Template: "
+                                      (mapcar #'car nordic-note-templates)
+                                      nil t nil nil "imrad")))
+  (find-file (nordic-vault-new-note (nordic--project) name template)))
+
+(defun nordic-search-notes (query)
+  "Search local notes of the current project for QUERY."
+  (interactive "sSearch local notes: ")
+  (let ((hits (nordic-vault-search-notes (nordic--project) query)))
+    (with-current-buffer (get-buffer-create "*Nordic search*")
+      (erase-buffer)
+      (dolist (hit hits)
+        (insert (format "%s:%s\n" (car hit) (cdr hit))))
+      (goto-char (point-min))
+      (display-buffer (current-buffer)))))
+
+(defun nordic-parse-search (query)
+  "Run a paid parser search for QUERY, using the local cache first."
+  (interactive "sSearch literature: ")
+  (let ((response (nordic-api-search query)))
+    (if (/= 200 (plist-get response :status))
+        (message "Nordic: search failed (HTTP %s)"
+                 (plist-get response :status))
+      (let* ((data (plist-get response :data))
+             (results (or (and data (gethash "results" data)) nil)))
+        (dolist (item (or results nil))
+          (let ((id (or (gethash "doi" item) (gethash "arxiv_id" item)
+                        (gethash "id" item))))
+            (when id (nordic-vault-capture-source (nordic--project) id))
+            (when (and id item)
+              (nordic-vault-cache-put id item))))
+        (message "Nordic: %s result(s), cached locally"
+                 (length (or results nil)))))))
+
+(defun nordic-login (email password)
+  "Log in to nordiclab.app with EMAIL and PASSWORD."
+  (interactive "sEmail: \nP password: ")
+  (let ((response (nordic-api-login email password)))
+    (if (= 200 (plist-get response :status))
+        (message "Nordic: signed in")
+      (message "Nordic: login failed (HTTP %s)"
+               (plist-get response :status)))))
+
+(defun nordic-billing (module)
+  "Open a Stripe Checkout page for MODULE in the browser."
+  (interactive (list (completing-read "Module: " '("search" "publish" "team")
+                                      nil t nil nil "search")))
+  (let ((response (nordic-api-checkout module)))
+    (let ((url (and (plist-get response :data)
+                    (gethash "url" (plist-get response :data)))))
+      (if url
+          (progn (browse-url url)
+                 (message "Nordic: checkout opened for %s" module))
+        (message "Nordic: checkout failed (HTTP %s)"
+                 (plist-get response :status))))))
+
+(defun nordic-publish-current (format)
+  "Publish the current project in FORMAT."
+  (interactive (list (completing-read "Format: " '("tex" "docx" "pptx")
+                                      nil t nil nil "tex")))
+  (nordic-publish (nordic--project) format))
+
+(defun nordic-team-sync-current ()
+  "Git-sync the current project."
+  (interactive)
+  (nordic-team-sync (nordic--project)))
+
+(defun nordic-review-note-current (text)
+  "Add a PI review note TEXT to the current project."
+  (interactive "sReview note: ")
+  (nordic-review-note (nordic--project) text))
+
+(provide 'nordic)
+;;; nordic.el ends here
