@@ -138,6 +138,10 @@ hash table when the response is JSON, otherwise nil."
          (cons "sources" (or sources '("arxiv" "crossref" "semanticscholar")))
          (cons "limit" (or limit 10)))))
 
+(defun nordic-api-fulltext (payload)
+  "Fetch structured full text for PAYLOAD (pmcid, arxiv_id or doi)."
+  (nordic-api-request "POST" "/api/parser/fulltext" payload))
+
 (defun nordic-api-job-submit (payload)
   "Submit a publish JOB payload and return the response."
   (nordic-api-request "POST" "/api/jobs" payload))

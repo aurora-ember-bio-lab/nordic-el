@@ -24,7 +24,8 @@ In Doom Emacs, put this in `~/.doom.d/packages.el` (or `config.el`) and bind the
 | `C-c n o` | `nordic-open-project` | Open a project's index note |
 | `C-c n n` | `nordic-new-note` | New note from a template (imrad/protocol/literature/grant) |
 | `C-c n s` | `nordic-search-notes` | Full-text search over local notes |
-| `C-c n f` | `nordic-parse-search` | Paid literature search; caches results locally |
+| `C-c n f` | `nordic-parse-search` | Literature search across arXiv, OpenAlex, PubMed, Europe PMC, Crossref; caches results locally |
+| `C-c n F` | `nordic-parse-fulltext` | Fetch JATS XML by PMCID, LaTeX source link by arXiv ID or OA PDF link by DOI; saves a structured Org note |
 | `C-c n l` | `nordic-login` | Sign in to nordiclab.app (stores a PAT via auth-source) |
 | `C-c n b` | `nordic-billing` | Open Stripe Checkout for a module |
 | `C-c n p` | `nordic-publish-current` | Submit a publication job (background polling) |

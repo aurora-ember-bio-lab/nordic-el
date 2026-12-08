@@ -21,6 +21,8 @@
     (list :status 200 :body "{\"url\":\"https://checkout.example/x\"}"))
    ((string-match "/api/parser/search" url)
     (list :status 200 :body "{\"results\":[{\"doi\":\"10.1/qa\",\"title\":\"QA\"}]}"))
+   ((string-match "/api/parser/fulltext" url)
+    (list :status 200 :body "{\"title\":\"QA Paper\",\"format\":\"jats\",\"sections\":[{\"title\":\"Methods\",\"text\":\"QA method\"}],\"counts\":{\"tables\":2,\"formulas\":1,\"references\":5}}"))
    ((string-match "/api/jobs" url)
     (list :status 200 :body "{\"job_id\":\"job-42\"}"))
    (t
@@ -98,6 +100,15 @@
     (let ((checkout (nordic-api-checkout "search")))
       (should (string-match-p "checkout.example"
                               (gethash "url" (plist-get checkout :data)))))))
+
+(ert-deftest nordic-test-fulltext-api ()
+  (let ((nordic-api-request-function #'nordic-test-fake-http)
+        (nordic-api-token "fake-token")
+        (nordic-api-base "https://example.invalid"))
+    (let ((response (nordic-api-fulltext '(("pmcid" . "PMC123")))))
+      (should (= 200 (plist-get response :status)))
+      (should (equal "QA Paper" (gethash "title" (plist-get response :data))))
+      (should (= 2 (gethash "tables" (gethash "counts" (plist-get response :data))))))))
 
 (ert-deftest nordic-test-confidential-blocks-publish ()
   (let ((nordic-vault-root nordic-test-root))

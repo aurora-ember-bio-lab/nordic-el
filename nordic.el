@@ -38,6 +38,7 @@
 (define-key nordic-prefix-map "n" #'nordic-new-note)
 (define-key nordic-prefix-map "s" #'nordic-search-notes)
 (define-key nordic-prefix-map "f" #'nordic-parse-search)
+(define-key nordic-prefix-map "F" #'nordic-parse-fulltext)
 (define-key nordic-prefix-map "l" #'nordic-login)
 (define-key nordic-prefix-map "b" #'nordic-billing)
 (define-key nordic-prefix-map "p" #'nordic-publish-current)
@@ -104,6 +105,41 @@
               (nordic-vault-cache-put id item))))
         (message "Nordic: %s result(s), cached locally"
                  (length (or results nil)))))))
+
+(defun nordic-parse-fulltext (identifier)
+  "Fetch full text for PMCID, DOI or arXiv ID and save an Org note."
+  (interactive "sPMCID, DOI or arXiv ID: ")
+  (let* ((payload (cond ((string-match-p "^PMC[0-9]+$" identifier)
+                         (list (cons "pmcid" identifier)))
+                        ((string-match-p "^10\\." identifier)
+                         (list (cons "doi" identifier)))
+                        (t (list (cons "arxiv_id" identifier)))))
+         (response (nordic-api-fulltext payload))
+         (data (plist-get response :data)))
+    (if (or (not (= 200 (plist-get response :status))) (not data))
+        (message "Nordic: full-text lookup failed (HTTP %s)"
+                 (plist-get response :status))
+      (let* ((project (nordic--project))
+             (key (nordic-vault-cache-key identifier))
+             (path (expand-file-name (format "notes/fulltext-%s.org" key)
+                                     (nordic-vault-project-dir project))))
+        (with-temp-file path
+          (insert (format "#+TITLE: %s\n" (or (gethash "title" data) identifier)))
+          (insert (format "#+NORDIC_SOURCE: %s\n#+NORDIC_FORMAT: %s\n\n"
+                          identifier (or (gethash "format" data) "")))
+          (dolist (section (or (gethash "sections" data) nil))
+            (insert (format "* %s\n%s\n\n" (or (gethash "title" section) "Section")
+                            (or (gethash "text" section) ""))))
+          (insert "* Provenance\n")
+          (let ((counts (gethash "counts" data)))
+            (insert (format "- source: %s\n- url: %s\n- tables: %s\n- formulas: %s\n- references: %s\n"
+                            identifier
+                            (or (gethash "fulltext_url" data) (gethash "source_url" data) "")
+                            (or (and counts (gethash "tables" counts)) 0)
+                            (or (and counts (gethash "formulas" counts)) 0)
+                            (or (and counts (gethash "references" counts)) 0)))))
+        (find-file path)
+        (message "Nordic: full-text note saved")))))
 
 (defun nordic-login (email password)
   "Log in to nordiclab.app with EMAIL and PASSWORD."
