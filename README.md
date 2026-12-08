@@ -1,0 +1,75 @@
+# Nordic.el
+
+A free, local-first research notebook for Doom Emacs. Notes, PDFs, BibTeX, figures and drafts live in `~/nordic`; nothing leaves the machine unless you explicitly request a paid server service.
+
+Status: **v0.1 — initial implementation, TЗ approved 08.12.2026**. Code is provided as-is; no macOS/Windows packaging yet.
+
+## Install
+
+Add the directory to `load-path` and require the package:
+
+```elisp
+(add-to-list 'load-path "/path/to/nordic-el")
+(require 'nordic)
+(nordic-mode 1)
+```
+
+In Doom Emacs, put this in `~/.doom.d/packages.el` (or `config.el`) and bind the leader keys you like. All commands are also available under `C-c n`.
+
+## Commands
+
+| Key | Command | Description |
+|---|---|---|
+| `C-c n c` | `nordic-create-project` | Create a study project with IMRaD template |
+| `C-c n o` | `nordic-open-project` | Open a project's index note |
+| `C-c n n` | `nordic-new-note` | New note from a template (imrad/protocol/literature/grant) |
+| `C-c n s` | `nordic-search-notes` | Full-text search over local notes |
+| `C-c n f` | `nordic-parse-search` | Paid literature search; caches results locally |
+| `C-c n l` | `nordic-login` | Sign in to nordiclab.app (stores a PAT via auth-source) |
+| `C-c n b` | `nordic-billing` | Open Stripe Checkout for a module |
+| `C-c n p` | `nordic-publish-current` | Submit a publication job (background polling) |
+| `C-c n t` | `nordic-team-sync-current` | Git pull --rebase + push |
+| `C-c n r` | `nordic-review-note-current` | Add a PI margin note (stripped on publish) |
+
+## Vault layout
+
+```
+~/nordic/
+  projects/<study>/
+    manifest.json       id, title, confidentiality, job state
+    notes/*.org         index, methods, literature, protocols
+    sources/*.meta.json DOI/arXiv stubs
+    figures/
+    library.bib
+    draft/manuscript.org
+    reviews/notes.org   PI comments, never published
+  cache/parsed/*.json   already-parsed articles (no repeat cost)
+```
+
+## Privacy and cost
+
+- A `confidential` flag in `manifest.json` blocks publication to the cloud.
+- Review blocks (`#+BEGIN_NORDIC_REVIEW` … `#+END_NORDIC_REVIEW`) are removed from the published draft.
+- The client asks for confirmation before spending credits on a job.
+- Cached articles are never fetched twice locally.
+
+## API expectations
+
+The client calls the contracts in `NORDIC-EL-TOR.md`: `/api/auth/*`, `/api/me/entitlements`, `/api/billing/checkout`, `/api/parser/search`, `/api/jobs`. Server-side additions (device auth, entitlements, parser cache, jobs) are part of a later phase; the client degrades gracefully when an endpoint is unavailable.
+
+## Tests
+
+```bash
+emacs --batch -L . -l nordic-tests.el -f nordic-tests-run
+```
+
+The suite uses a temporary vault and a fake HTTP function — no network, no credits.
+
+## Files
+
+- `nordic.el` — entry point, commands, keymap
+- `nordic-vault.el` — local vault, templates, links, cache, packaging
+- `nordic-api.el` — HTTP/JSON layer and auth
+- `nordic-publish.el` — job submission and polling
+- `nordic-team.el` — Git/Magit sync and PI notes
+- `nordic-tests.el` — ERT suite
