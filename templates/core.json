@@ -108,26 +108,6 @@
       "i18n_key": "template.academic_cv",
       "description": "CV with automatic publication import from .bib.",
       "body": "#+TITLE: Curriculum Vitae\n* Contact\n* Education\n* Publications\n[INSERT BIBLIOGRAPHY]\n* Projects\n* Skills\n"
-    },
-    {
-      "id": "clinical-case-report",
-      "name": "Clinical Case Report (CARE)",
-      "audience": "researchers",
-      "category": "medical",
-      "i18n_key": "template.clinical_case",
-      "description": "CARE-standard case report with Terminologia Anatomica macros.",
-      "body": "#+TITLE: Clinical Case Report\n* Abstract\n* Introduction\n* Case Presentation\n  - Anatomical terms: [INSERT TERMINOLOGIA ANATOMICA]\n* Investigations\n* Differential Diagnosis\n* Treatment\n* Outcome\n* Discussion\n* References\n",
-      "latin_support": true
-    },
-    {
-      "id": "bio-lab-log",
-      "name": "Bio-Lab Experiment & Microbiology Log",
-      "audience": "researchers",
-      "category": "laboratory",
-      "i18n_key": "template.bio_lab_log",
-      "description": "Lab notebook for strains, media and culture results.",
-      "body": "#+TITLE: Microbiology Log\n* Strain\n* Medium\n* Culture Conditions\n* Observations\n* Results\n* PubMed Links\n[INSERT DOI] [INSERT PMID]\n",
-      "latin_support": true
     }
   ],
   "locked": [
@@ -287,6 +267,22 @@
       "i18n_key": "template.critical_edition",
       "bundle": "biomed-classical",
       "audience": "researchers",
+      "latin_support": true
+    },
+    {
+      "id": "clinical-case-report",
+      "name": "Clinical Case Report (CARE)",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.clinical_case",
+      "latin_support": true
+    },
+    {
+      "id": "bio-lab-log",
+      "name": "Bio-Lab Experiment & Microbiology Log",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.bio_lab_log",
       "latin_support": true
     }
   ]
