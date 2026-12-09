@@ -58,5 +58,5 @@
     { "id": "articles-50", "credits": 50, "amount_eur": 19 },
     { "id": "articles-100", "credits": 100, "amount_eur": 39 }
   ],
-  "notes": "Prices for article packs awaited owner confirmation on 2026-12-09."
+  "notes": "Owner decision 2026-12-09: do NOT change generator/article-pack prices (20/50/100 credits at EUR 9/19/39). Template prices above are recorded for review only; no separate Stripe products or charges for individual templates are enabled. Require careful, explicit approval before enabling template charges."
 }
