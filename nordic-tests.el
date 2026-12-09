@@ -21,6 +21,10 @@
     (list :status 200 :body "{\"url\":\"https://checkout.example/x\"}"))
    ((string-match "/api/parser/search" url)
     (list :status 200 :body "{\"results\":[{\"doi\":\"10.1/qa\",\"title\":\"QA\"}]}"))
+   ((string-match "/api/template-store/catalog" url)
+    (list :status 200 :body "{\"count\":1,\"premium\":[{\"id\":\"nature-submission\",\"name\":\"Nature Submission Kit\",\"bundle\":\"publication\"}]}"))
+   ((string-match "/api/template-store/.*/download" url)
+    (list :status 200 :body "{\"id\":\"nature-submission\",\"name\":\"Nature Submission Kit\",\"body\":\"* Abstract\\n\",\"charged\":true}"))
    ((string-match "/api/parser/fulltext" url)
     (list :status 200 :body "{\"title\":\"QA Paper\",\"format\":\"jats\",\"sections\":[{\"title\":\"Methods\",\"text\":\"QA method\"}],\"counts\":{\"tables\":2,\"formulas\":1,\"references\":5}}"))
    ((string-match "/api/jobs" url)
@@ -117,6 +121,21 @@
                     (expand-file-name "notes/ieee-paper.org"
                                       (nordic-vault-project-dir "tpl")))))
       (should (string-match-p "IEEE Paper" content))
+      (should (string-match-p "Abstract" content)))))
+
+(ert-deftest nordic-test-template-import ()
+  (let ((nordic-api-request-function #'nordic-test-fake-http)
+        (nordic-api-token "fake-token")
+        (nordic-api-base "https://example.invalid")
+        (nordic-vault-root nordic-test-root))
+    (let ((catalog (nordic-api-template-catalog)))
+      (should (= 200 (plist-get catalog :status)))
+      (should (= 1 (length (gethash "premium" (plist-get catalog :data))))))
+    (nordic-vault-create-project "imp" "Import")
+    (nordic-template-import "nature-submission")
+    (let ((content (nordic-vault--read-file
+                    (expand-file-name "notes/nature-submission.org"
+                                      (nordic-vault-project-dir "imp")))))
       (should (string-match-p "Abstract" content)))))
 
 (ert-deftest nordic-test-fulltext-api ()

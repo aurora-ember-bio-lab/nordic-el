@@ -105,6 +105,44 @@
         (goto-char (point-min))
         (display-buffer (current-buffer))))))
 
+(defun nordic-template-catalog ()
+  "List premium templates available from nordiclab.app."
+  (interactive)
+  (let* ((response (nordic-api-template-catalog))
+         (data (plist-get response :data))
+         (items (or (and data (gethash "premium" data)) nil))
+         (lines (mapcar (lambda (t)
+                          (format "[PREMIUM] %s — %s (%s)"
+                                  (gethash "id" t) (gethash "name" t)
+                                  (or (gethash "bundle" t) "pro")))
+                        items)))
+    (if (not lines)
+        (message "Nordic: template catalog unavailable (HTTP %s)"
+                 (plist-get response :status))
+      (with-current-buffer (get-buffer-create "*Nordic template catalog*")
+        (erase-buffer)
+        (insert (mapconcat #'identity lines "\n"))
+        (goto-char (point-min))
+        (display-buffer (current-buffer))))))
+
+(defun nordic-template-import (id)
+  "Import purchased template ID into the current study as an Org note."
+  (interactive (list (completing-read "Template id: "
+                                      '("nature-submission" "science-submission" "mit-thesis")
+                                      nil t)))
+  (let* ((response (nordic-api-template-download id))
+         (data (plist-get response :data)))
+    (if (or (not (= 200 (plist-get response :status))) (not data))
+        (message "Nordic: import failed (HTTP %s)" (plist-get response :status))
+      (let* ((project (nordic--project))
+             (path (expand-file-name (format "notes/%s.org"
+                                             (nordic-vault-cache-key id))
+                                     (nordic-vault-project-dir project))))
+        (nordic-vault--write-file path (or (gethash "body" data) ""))
+        (find-file path)
+        (message "Nordic: imported %s%s" id
+                 (if (gethash "charged" data) " (1 credit)" " (already owned)"))))))
+
 (defun nordic-template-new (name)
   "Create a note from the free template NAME in the current project."
   (interactive (list (completing-read "Template: "
@@ -157,6 +195,8 @@
 (define-key nordic-prefix-map "P" #'nordic-premium-templates)
 (define-key nordic-prefix-map "U" #'nordic-university-preset-list)
 (define-key nordic-prefix-map "L" #'nordic-latin-template-list)
+(define-key nordic-prefix-map "C" #'nordic-template-catalog)
+(define-key nordic-prefix-map "I" #'nordic-template-import)
 
 ;;;###autoload
 (define-minor-mode nordic-mode

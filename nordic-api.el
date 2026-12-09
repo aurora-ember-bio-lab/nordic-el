@@ -138,6 +138,14 @@ hash table when the response is JSON, otherwise nil."
          (cons "sources" (or sources '("arxiv" "crossref" "semanticscholar")))
          (cons "limit" (or limit 10)))))
 
+(defun nordic-api-template-catalog ()
+  "Fetch the premium template catalog from nordiclab.app."
+  (nordic-api-request "GET" "/api/template-store/catalog"))
+
+(defun nordic-api-template-download (id)
+  "Download premium template ID; charges one credit on first import."
+  (nordic-api-request "GET" (format "/api/template-store/%s/download" id)))
+
 (defun nordic-api-fulltext (payload)
   "Fetch structured full text for PAYLOAD (pmcid, arxiv_id or doi)."
   (nordic-api-request "POST" "/api/parser/fulltext" payload))
