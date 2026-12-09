@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "languages": [
     "en",
     "fr",
@@ -20,270 +20,2006 @@
   ],
   "free": [
     {
-      "id": "ieee-paper",
-      "name": "IEEE Conference / Journal Paper",
+      "id": "med-clinical-case-report",
+      "name": "Clinical Case Report",
       "audience": "researchers",
-      "category": "paper",
-      "i18n_key": "template.ieee_paper",
-      "description": "Two-column IEEE paper with tables and figures.",
-      "body": "#+TITLE: IEEE Paper\n* Abstract\n* Introduction\n* Related Work\n* Method\n* Results\n  | Metric | Baseline | Ours |\n  |--------+----------+------|\n* Discussion\n* Conclusion\n* References\n"
+      "category": "clinical",
+      "i18n_key": "template.med_clinical_case_report",
+      "description": "Structure a single-patient case report from presentation through outcome.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE CASE SUMMARY]\n* Presentation\n[INSERT AGE, SEX, AND CHIEF COMPLAINT]\n* History\n[INSERT RELEVANT HISTORY AND EXAMINATION]\n* Investigations\n[INSERT TESTS AND FINDINGS]\n* Management\n[INSERT TREATMENT AND OUTCOME]\n* Discussion\n[INSERT CLINICAL DISCUSSION]\n* Verification\n- [VERIFY] Identifiers anonymised and consent documented"
     },
     {
-      "id": "arxiv-preprint",
-      "name": "arXiv Preprint",
-      "audience": "researchers",
-      "category": "preprint",
-      "i18n_key": "template.arxiv_preprint",
-      "description": "Clean preprint layout with citation placeholders.",
-      "body": "#+TITLE: arXiv Preprint\n* Abstract\n* Introduction\n* Background\n* Method\n* Experiments\n* Conclusion\n* References\n[INSERT DOI] [INSERT ARXIV_ID]\n"
+      "id": "med-lab-protocol",
+      "name": "Laboratory Protocol",
+      "audience": "students",
+      "category": "laboratory",
+      "i18n_key": "template.med_lab_protocol",
+      "description": "Draft a reproducible bench protocol with reagents, steps, and safety notes.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE PROTOCOL AIM]\n* Objective\n[INSERT SPECIFIC OBJECTIVE]\n* Reagents\n[INSERT REAGENTS AND EQUIPMENT]\n* Procedure\n[INSERT STEP-BY-STEP PROCEDURE]\n* Data Collection\n[INSERT DATA TO RECORD]\n* Safety\n[INSERT HAZARDS AND PRECAUTIONS]\n* Verification\n- [VERIFY] Reagents and concentrations confirmed"
     },
     {
-      "id": "elsevier-springer-article",
-      "name": "Elsevier / Springer Standard Article",
-      "audience": "researchers",
-      "category": "article",
-      "i18n_key": "template.elsevier_springer",
-      "description": "Single-column article with IMRaD structure.",
-      "body": "#+TITLE: Standard Article\n* Abstract\n* Introduction\n* Methodology\n* Results\n* Discussion\n* Conclusion\n* References\n"
+      "id": "med-microbiology-log",
+      "name": "Microbiology Culture Log",
+      "audience": "students",
+      "category": "laboratory",
+      "i18n_key": "template.med_microbiology_log",
+      "description": "Record culture conditions, colony observations, and identification results.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE LOG AIM]\n* Sample\n[INSERT SAMPLE SOURCE AND DATE]\n* Culture Conditions\n[INSERT MEDIA AND INCUBATION]\n* Observations\n[INSERT COLONY MORPHOLOGY]\n* Identification\n[INSERT IDENTIFICATION METHOD]\n* Results\n[INSERT RESULTS]\n* Verification\n- [VERIFY] Aseptic technique and labels checked"
     },
     {
-      "id": "systematic-review",
-      "name": "Systematic Literature Review",
+      "id": "med-species-note",
+      "name": "Taxonomy Species Note",
+      "audience": "researchers",
+      "category": "taxonomy",
+      "i18n_key": "template.med_species_note",
+      "description": "Summarise diagnostic traits, range, and habitat for a single species.",
+      "latin_support": true,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE NOTE AIM]\n* Taxonomy\n[INSERT SCIENTIFIC NAME AND AUTHORITY]\n* Diagnosis\n[INSERT DIAGNOSTIC FEATURES]\n* Distribution\n[INSERT GEOGRAPHIC RANGE]\n* Habitat\n[INSERT HABITAT]\n* Notes\n[INSERT REMARKS]\n* Verification\n- [VERIFY] Name spelling and authority checked"
+    },
+    {
+      "id": "med-pharmacology-basics",
+      "name": "Pharmacology Basics Note",
+      "audience": "students",
+      "category": "pharmacology",
+      "i18n_key": "template.med_pharmacology_basics",
+      "description": "Capture the core pharmacology of a drug class in a study-friendly format.",
+      "latin_support": true,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE STUDY AIM]\n* Drug Class\n[INSERT CLASS AND EXAMPLES]\n* Mechanism\n[INSERT MECHANISM OF ACTION]\n* Indications\n[INSERT INDICATIONS]\n* Adverse Effects\n[INSERT ADVERSE EFFECTS]\n* Interactions\n[INSERT INTERACTIONS]\n* Verification\n- [VERIFY] Sources checked against current guidance"
+    },
+    {
+      "id": "med-anatomy-study-note",
+      "name": "Anatomy Study Note",
+      "audience": "students",
+      "category": "anatomy",
+      "i18n_key": "template.med_anatomy_study_note",
+      "description": "Organise regional anatomy structures, functions, and clinical links for revision.",
+      "latin_support": true,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE STUDY AIM]\n* Region\n[INSERT ANATOMICAL REGION]\n* Structures\n[INSERT KEY STRUCTURES]\n* Functions\n[INSERT FUNCTIONS]\n* Clinical Relevance\n[INSERT CLINICAL CORRELATES]\n* Review Questions\n[INSERT SELF-TEST QUESTIONS]\n* Verification\n- [VERIFY] Terminology checked against an atlas"
+    },
+    {
+      "id": "med-botanical-specimen",
+      "name": "Botanical Specimen Record",
+      "audience": "researchers",
+      "category": "botany",
+      "i18n_key": "template.med_botanical_specimen",
+      "description": "Document collection data and morphology for a pressed plant specimen.",
+      "latin_support": true,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE RECORD AIM]\n* Collection Data\n[INSERT LOCALITY, DATE, AND COLLECTOR]\n* Morphology\n[INSERT MORPHOLOGICAL FEATURES]\n* Identification\n[INSERT PROPOSED IDENTIFICATION]\n* Preservation\n[INSERT STORAGE AND CURATION]\n* Notes\n[INSERT REMARKS]\n* Verification\n- [VERIFY] Specimen label and duplicate status checked"
+    },
+    {
+      "id": "med-ecology-field-note",
+      "name": "Ecology Field Note",
+      "audience": "researchers",
+      "category": "ecology",
+      "i18n_key": "template.med_ecology_field_note",
+      "description": "Record site conditions, methods, and observations from a field survey.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE SURVEY AIM]\n* Site\n[INSERT LOCATION AND DESCRIPTION]\n* Methods\n[INSERT SAMPLING METHOD]\n* Observations\n[INSERT SPECIES OR FEATURES SEEN]\n* Environmental Data\n[INSERT MEASURED CONDITIONS]\n* Interpretation\n[INSERT INTERPRETATION]\n* Verification\n- [VERIFY] Coordinates and weather noted"
+    },
+    {
+      "id": "med-genetics-pedigree",
+      "name": "Genetics Pedigree Note",
+      "audience": "students",
+      "category": "genetics",
+      "i18n_key": "template.med_genetics_pedigree",
+      "description": "Analyse a family pedigree for inheritance pattern and risk.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE ANALYSIS AIM]\n* Family Data\n[INSERT GENERATIONS AND MEMBERS]\n* Symbols\n[INSERT PEDIGREE SYMBOLS USED]\n* Phenotypes\n[INSERT AFFECTED STATUS]\n* Inheritance Pattern\n[INSERT INHERITANCE HYPOTHESIS]\n* Analysis\n[INSERT RISK ASSESSMENT]\n* Verification\n- [VERIFY] Relationships and consents checked"
+    },
+    {
+      "id": "med-public-health-report",
+      "name": "Public Health Report",
+      "audience": "everyone",
+      "category": "public-health",
+      "i18n_key": "template.med_public_health_report",
+      "description": "Present population health findings and recommendations clearly.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE REPORT AIM]\n* Scope\n[INSERT POPULATION AND PERIOD]\n* Data Sources\n[INSERT DATA SOURCES]\n* Findings\n[INSERT KEY FINDINGS]\n* Risk Factors\n[INSERT RISK FACTORS]\n* Recommendations\n[INSERT RECOMMENDATIONS]\n* Verification\n- [VERIFY] Figures and definitions checked"
+    },
+    {
+      "id": "med-medical-thesis-chapter",
+      "name": "Medical Thesis Chapter",
+      "audience": "students",
+      "category": "academic-writing",
+      "i18n_key": "template.med_medical_thesis_chapter",
+      "description": "Draft a thesis chapter with question, methods, results, and discussion.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE CHAPTER AIM]\n* Research Question\n[INSERT RESEARCH QUESTION]\n* Literature\n[INSERT KEY LITERATURE]\n* Methods\n[INSERT METHODS]\n* Results\n[INSERT RESULTS]\n* Discussion\n[INSERT DISCUSSION]\n* Verification\n- [VERIFY] Citations and numbering checked"
+    },
+    {
+      "id": "med-biology-lab-report",
+      "name": "Biology Lab Report",
+      "audience": "students",
+      "category": "laboratory",
+      "i18n_key": "template.med_biology_lab_report",
+      "description": "Report a biology experiment from objective through conclusion.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE EXPERIMENT AIM]\n* Objective\n[INSERT OBJECTIVE]\n* Materials\n[INSERT MATERIALS]\n* Methods\n[INSERT METHODS]\n* Results\n[INSERT RESULTS]\n* Conclusion\n[INSERT CONCLUSION]\n* Verification\n- [VERIFY] Tables and figures labelled"
+    },
+    {
+      "id": "med-chemistry-lab-report",
+      "name": "Chemistry Lab Report",
+      "audience": "students",
+      "category": "laboratory",
+      "i18n_key": "template.med_chemistry_lab_report",
+      "description": "Document a chemistry experiment including reagents and observations.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE EXPERIMENT AIM]\n* Objective\n[INSERT OBJECTIVE]\n* Reagents\n[INSERT REAGENTS AND HAZARDS]\n* Procedure\n[INSERT PROCEDURE]\n* Observations\n[INSERT OBSERVATIONS]\n* Conclusion\n[INSERT CONCLUSION]\n* Verification\n- [VERIFY] Equations balanced and units stated"
+    },
+    {
+      "id": "med-astronomy-observation",
+      "name": "Astronomy Observation Log",
+      "audience": "everyone",
+      "category": "astronomy",
+      "i18n_key": "template.med_astronomy_observation",
+      "description": "Log an observing session with target, conditions, and measurements.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE OBSERVING AIM]\n* Target\n[INSERT TARGET OBJECT]\n* Equipment\n[INSERT TELESCOPE AND DETECTOR]\n* Conditions\n[INSERT SKY CONDITIONS]\n* Measurements\n[INSERT MEASUREMENTS]\n* Interpretation\n[INSERT INTERPRETATION]\n* Verification\n- [VERIFY] Time and coordinates recorded"
+    },
+    {
+      "id": "med-classical-philology-note",
+      "name": "Classical Philology Note",
+      "audience": "researchers",
+      "category": "humanities",
+      "i18n_key": "template.med_classical_philology_note",
+      "description": "Organise a close reading of a classical text with translation and commentary.",
+      "latin_support": true,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE NOTE AIM]\n* Text\n[INSERT PASSAGE AND LANGUAGE]\n* Edition\n[INSERT EDITION USED]\n* Translation\n[INSERT TRANSLATION]\n* Commentary\n[INSERT COMMENTARY]\n* References\n[INSERT REFERENCES]\n* Verification\n- [VERIFY] Quotation and line numbers checked"
+    },
+    {
+      "id": "med-archival-manuscript",
+      "name": "Archival Manuscript Note",
+      "audience": "researchers",
+      "category": "archival",
+      "i18n_key": "template.med_archival_manuscript",
+      "description": "Describe a manuscript's provenance, condition, and transcription.",
+      "latin_support": true,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE DESCRIPTION AIM]\n* Description\n[INSERT PHYSICAL DESCRIPTION]\n* Provenance\n[INSERT PROVENANCE]\n* Condition\n[INSERT CONDITION]\n* Transcription\n[INSERT TRANSCRIPTION]\n* Notes\n[INSERT REMARKS]\n* Verification\n- [VERIFY] Shelfmark and foliation checked"
+    },
+    {
+      "id": "med-systematic-review-skeleton",
+      "name": "Systematic Review Skeleton",
       "audience": "researchers",
       "category": "review",
-      "i18n_key": "template.systematic_review",
-      "description": "Comparison table fed by the Search module.",
-      "body": "#+TITLE: Systematic Review\n* Protocol\n* Search Strategy\n* Inclusion Criteria\n* Comparison Table\n  | Source | Claim | Evidence | BibTeX |\n  |--------|-------|----------|--------|\n* Synthesis\n* Conclusion\n"
+      "i18n_key": "template.med_systematic_review_skeleton",
+      "description": "Lay out the core sections of a systematic review protocol.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE REVIEW AIM]\n* Question\n[INSERT REVIEW QUESTION]\n* Eligibility\n[INSERT ELIGIBILITY CRITERIA]\n* Search Strategy\n[INSERT SEARCH STRATEGY]\n* Selection\n[INSERT SELECTION PROCESS]\n* Synthesis\n[INSERT SYNTHESIS PLAN]\n* Verification\n- [VERIFY] Registration and dates checked"
     },
     {
-      "id": "grant-proposal",
-      "name": "Research Grant Proposal",
-      "audience": "pi_labs",
-      "category": "grant",
-      "i18n_key": "template.grant_proposal",
-      "description": "Horizon Europe / ERC / NSF style proposal.",
-      "body": "#+TITLE: Grant Proposal\n* Executive Summary\n* Objectives\n* State of the Art\n* Work Plan\n* Budget\n* Impact\n* References\n"
-    },
-    {
-      "id": "thesis",
-      "name": "Master's / Bachelor's Thesis",
-      "audience": "students",
-      "category": "thesis",
-      "i18n_key": "template.thesis",
-      "description": "Thesis with title page, TOC, abbreviations and BibTeX.",
-      "body": "#+TITLE: Thesis\n#+OPTIONS: toc:t\n* Abstract\n* Abbreviations\n* Introduction\n* Literature Review\n* Methods\n* Results\n* Conclusion\n* Bibliography\n[INSERT BIBLIOGRAPHY]\n"
-    },
-    {
-      "id": "defense-slides",
-      "name": "Academic Defense Presentation",
-      "audience": "students",
-      "category": "slides",
-      "i18n_key": "template.defense_slides",
-      "description": "Beamer / pptx export from Org headings.",
-      "body": "#+TITLE: Defense Presentation\n* Problem\n* Research Question\n* Methods\n* Results\n* Contribution\n* Future Work\n"
-    },
-    {
-      "id": "rfc-adr",
-      "name": "Technical RFC / Architecture Decision Record",
-      "audience": "developers",
-      "category": "engineering",
-      "i18n_key": "template.rfc_adr",
-      "description": "ADR format for engineering teams.",
-      "body": "#+TITLE: ADR\n* Status\n* Context\n* Decision\n* Consequences\n* Alternatives\n* References\n"
-    },
-    {
-      "id": "system-design-spec",
-      "name": "Software System Design & API Specification",
-      "audience": "developers",
-      "category": "engineering",
-      "i18n_key": "template.system_design",
-      "description": "Turn notes and code into a client-ready spec.",
-      "body": "#+TITLE: System Design\n* Overview\n* Architecture\n* Data Model\n* API Endpoints\n* Security\n* Deployment\n* Open Questions\n"
-    },
-    {
-      "id": "academic-tech-cv",
-      "name": "Academic & Tech CV",
+      "id": "med-research-poster-outline",
+      "name": "Research Poster Outline",
       "audience": "everyone",
-      "category": "cv",
-      "i18n_key": "template.academic_cv",
-      "description": "CV with automatic publication import from .bib.",
-      "body": "#+TITLE: Curriculum Vitae\n* Contact\n* Education\n* Publications\n[INSERT BIBLIOGRAPHY]\n* Projects\n* Skills\n"
+      "category": "publication",
+      "i18n_key": "template.med_research_poster_outline",
+      "description": "Plan a conference poster with the standard visual sections.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE POSTER MESSAGE]\n* Title\n[INSERT POSTER TITLE]\n* Background\n[INSERT BACKGROUND]\n* Methods\n[INSERT METHODS]\n* Results\n[INSERT RESULTS]\n* Takeaways\n[INSERT TAKE-HOME MESSAGES]\n* Verification\n- [VERIFY] Author list and affiliations checked"
+    },
+    {
+      "id": "med-conference-abstract",
+      "name": "Conference Abstract",
+      "audience": "everyone",
+      "category": "publication",
+      "i18n_key": "template.med_conference_abstract",
+      "description": "Draft a structured conference abstract within a clear word budget.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE ABSTRACT AIM]\n* Background\n[INSERT BACKGROUND]\n* Objective\n[INSERT OBJECTIVE]\n* Methods\n[INSERT METHODS]\n* Results\n[INSERT RESULTS]\n* Conclusion\n[INSERT CONCLUSION]\n* Verification\n- [VERIFY] Word count and format checked"
+    },
+    {
+      "id": "med-dissertation-outline",
+      "name": "Dissertation Outline",
+      "audience": "students",
+      "category": "academic-writing",
+      "i18n_key": "template.med_dissertation_outline",
+      "description": "Sketch a dissertation's question, chapters, and timeline.",
+      "latin_support": false,
+      "body": "#+TITLE: [INSERT TITLE]\n#+AUTHOR: [INSERT AUTHOR]\n#+DATE: [INSERT DATE]\n* Purpose\n[INSERT ONE-SENTENCE DISSERTATION AIM]\n* Research Question\n[INSERT RESEARCH QUESTION]\n* Literature Review\n[INSERT LITERATURE SCOPE]\n* Methodology\n[INSERT METHODOLOGY]\n* Chapters\n[INSERT CHAPTER PLAN]\n* Timeline\n[INSERT MILESTONES]\n* Verification\n- [VERIFY] Milestones match programme requirements"
     }
   ],
   "locked": [
     {
-      "id": "nature-submission",
-      "name": "Nature Submission Kit",
-      "i18n_key": "template.nature",
-      "bundle": "publication",
-      "audience": "researchers"
-    },
-    {
-      "id": "science-submission",
-      "name": "Science Submission Kit",
-      "i18n_key": "template.science",
-      "bundle": "publication",
-      "audience": "researchers"
-    },
-    {
-      "id": "cell-submission",
-      "name": "Cell Submission Kit",
-      "i18n_key": "template.cell",
-      "bundle": "publication",
-      "audience": "researchers"
-    },
-    {
-      "id": "mit-thesis",
-      "name": "MIT Thesis Style",
-      "i18n_key": "template.mit_thesis",
-      "bundle": "publication",
-      "audience": "students"
-    },
-    {
-      "id": "oxford-thesis",
-      "name": "Oxford Thesis Style",
-      "i18n_key": "template.oxford_thesis",
-      "bundle": "publication",
-      "audience": "students"
-    },
-    {
-      "id": "trinity-thesis",
-      "name": "Trinity Thesis Style",
-      "i18n_key": "template.trinity_thesis",
-      "bundle": "publication",
-      "audience": "students"
-    },
-    {
-      "id": "springer-lncs",
-      "name": "Springer LNCS Layout",
-      "i18n_key": "template.lncs",
-      "bundle": "publication",
-      "audience": "researchers"
-    },
-    {
-      "id": "acm-proceedings",
-      "name": "ACM Proceedings Layout",
-      "i18n_key": "template.acm",
-      "bundle": "publication",
-      "audience": "developers"
-    },
-    {
-      "id": "patent-draft",
-      "name": "Patent Application Draft",
-      "i18n_key": "template.patent",
-      "bundle": "publication",
-      "audience": "researchers"
-    },
-    {
-      "id": "horizon-europe",
-      "name": "Horizon Europe Full Proposal",
-      "i18n_key": "template.horizon",
-      "bundle": "team",
-      "audience": "pi_labs"
-    },
-    {
-      "id": "nsf-proposal",
-      "name": "NSF Proposal Pack",
-      "i18n_key": "template.nsf",
-      "bundle": "team",
-      "audience": "pi_labs"
-    },
-    {
-      "id": "systematic-review-plus",
-      "name": "PRISMA Review Kit",
-      "i18n_key": "template.prisma",
-      "bundle": "search",
-      "audience": "researchers"
-    },
-    {
-      "id": "meta-analysis",
-      "name": "Meta-Analysis Pack",
-      "i18n_key": "template.meta_analysis",
-      "bundle": "search",
-      "audience": "researchers"
-    },
-    {
-      "id": "lab-protocol",
-      "name": "Lab Protocol Pack",
-      "i18n_key": "template.lab_protocol",
-      "bundle": "team",
-      "audience": "researchers"
-    },
-    {
-      "id": "beamer-theme-pack",
-      "name": "Beamer / PPTX Theme Pack",
-      "i18n_key": "template.beamer_pack",
-      "bundle": "publication",
-      "audience": "students"
-    },
-    {
-      "id": "poster-a0",
-      "name": "Research Poster A0 / A1",
-      "i18n_key": "template.poster",
-      "bundle": "publication",
-      "audience": "researchers"
-    },
-    {
-      "id": "industrial-report",
-      "name": "Industrial Technical Report",
-      "i18n_key": "template.industrial_report",
-      "bundle": "team",
-      "audience": "developers"
-    },
-    {
-      "id": "grant-budget",
-      "name": "Grant Budget Workbook",
-      "i18n_key": "template.grant_budget",
-      "bundle": "team",
-      "audience": "pi_labs"
-    },
-    {
-      "id": "pharma-protocol",
-      "name": "Pharmacological & Formulation Protocol",
-      "i18n_key": "template.pharma_protocol",
+      "id": "med-pharmacopoeia-dossier",
+      "name": "Pharmacopoeia Dossier",
       "bundle": "biomed-classical",
-      "audience": "researchers",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_pharmacopoeia_dossier",
+      "description": "Assemble identity, assay, impurity, and storage data for a monograph.",
       "latin_support": true
     },
     {
-      "id": "taxonomic-description",
-      "name": "Taxonomic Description & Species Paper",
-      "i18n_key": "template.taxonomy",
+      "id": "med-rx-formatting-guide",
+      "name": "Prescription Formatting Guide",
       "bundle": "biomed-classical",
-      "audience": "researchers",
+      "audience": "everyone",
+      "i18n_key": "template.med_rx_formatting_guide",
+      "description": "Set out the standard components of a correctly written prescription.",
       "latin_support": true
     },
     {
-      "id": "astronomical-catalog",
-      "name": "Astronomical Catalog & Observation Note",
-      "i18n_key": "template.astronomy",
+      "id": "med-clinical-trial-protocol",
+      "name": "Clinical Trial Protocol",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_clinical_trial_protocol",
+      "description": "Outline objectives, design, eligibility, endpoints, and ethics for a trial.",
+      "latin_support": false
+    },
+    {
+      "id": "med-rare-disease-case-series",
+      "name": "Rare Disease Case Series",
       "bundle": "biomed-classical",
       "audience": "researchers",
+      "i18n_key": "template.med_rare_disease_case_series",
+      "description": "Synthesise phenotypes, diagnostics, and outcomes across a small cohort.",
+      "latin_support": false
+    },
+    {
+      "id": "med-taxonomy-revision",
+      "name": "Taxonomic Revision",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_taxonomy_revision",
+      "description": "Revise a group's type material, diagnosis, synonymy, and nomenclature.",
       "latin_support": true
     },
     {
-      "id": "critical-edition",
-      "name": "Critical Edition & Archival Manuscript",
-      "i18n_key": "template.critical_edition",
+      "id": "med-species-description",
+      "name": "Species Description",
       "bundle": "biomed-classical",
       "audience": "researchers",
+      "i18n_key": "template.med_species_description",
+      "description": "Draft a formal species description with holotype, diagnosis, and etymology.",
       "latin_support": true
     },
     {
-      "id": "clinical-case-report",
-      "name": "Clinical Case Report (CARE)",
+      "id": "med-fungal-catalogue",
+      "name": "Fungal Catalogue Record",
       "bundle": "biomed-classical",
       "audience": "researchers",
-      "i18n_key": "template.clinical_case",
+      "i18n_key": "template.med_fungal_catalogue",
+      "description": "Catalogue fungal collections with morphology and identification records.",
       "latin_support": true
     },
     {
-      "id": "bio-lab-log",
-      "name": "Bio-Lab Experiment & Microbiology Log",
+      "id": "med-bacterial-strain-sheet",
+      "name": "Bacterial Strain Sheet",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_bacterial_strain_sheet",
+      "description": "Track a bacterial strain's origin, culture, and characterisation data.",
+      "latin_support": true
+    },
+    {
+      "id": "med-medical-device-report",
+      "name": "Medical Device Report",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_medical_device_report",
+      "description": "Summarise a device's indication, performance, risks, and compliance status.",
+      "latin_support": false
+    },
+    {
+      "id": "med-bioethics-statement",
+      "name": "Bioethics Statement",
+      "bundle": "biomed-classical",
+      "audience": "everyone",
+      "i18n_key": "template.med_bioethics_statement",
+      "description": "State the ethical principles, risks, consent, and oversight for a study.",
+      "latin_support": false
+    },
+    {
+      "id": "med-grant-budget-medical",
+      "name": "Medical Grant Budget",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_grant_budget_medical",
+      "description": "Build a line-item medical research budget with justifications.",
+      "latin_support": false
+    },
+    {
+      "id": "med-classical-parallel-text-edition",
+      "name": "Parallel Text Edition",
       "bundle": "biomed-classical",
       "audience": "researchers",
-      "i18n_key": "template.bio_lab_log",
+      "i18n_key": "template.med_classical_parallel_text_edition",
+      "description": "Align a classical source text with translation and a critical apparatus.",
       "latin_support": true
+    },
+    {
+      "id": "med-palaeography-exercise",
+      "name": "Palaeography Exercise",
+      "bundle": "biomed-classical",
+      "audience": "students",
+      "i18n_key": "template.med_palaeography_exercise",
+      "description": "Practise script identification, transcription, and dating of a manuscript.",
+      "latin_support": true
+    },
+    {
+      "id": "med-astronomical-catalogue",
+      "name": "Astronomical Catalogue Record",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_astronomical_catalogue",
+      "description": "Define catalogue scope, instruments, data fields, and cross-references.",
+      "latin_support": false
+    },
+    {
+      "id": "med-variable-star-log",
+      "name": "Variable Star Log",
+      "bundle": "biomed-classical",
+      "audience": "everyone",
+      "i18n_key": "template.med_variable_star_log",
+      "description": "Record photometry and comparison stars for a variable star session.",
+      "latin_support": false
+    },
+    {
+      "id": "med-exoplanet-report",
+      "name": "Exoplanet Report",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_exoplanet_report",
+      "description": "Summarise detection method, planet parameters, and validation steps.",
+      "latin_support": false
+    },
+    {
+      "id": "med-molecular-biology-protocol",
+      "name": "Molecular Biology Protocol",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_molecular_biology_protocol",
+      "description": "Detail a molecular assay with materials, steps, controls, and analysis.",
+      "latin_support": false
+    },
+    {
+      "id": "med-crispr-experiment-record",
+      "name": "CRISPR Experiment Record",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_crispr_experiment_record",
+      "description": "Document a CRISPR design, workflow, controls, and assessment.",
+      "latin_support": false
+    },
+    {
+      "id": "med-protein-structure-note",
+      "name": "Protein Structure Note",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_protein_structure_note",
+      "description": "Record a protein structure's determination method, quality, and features.",
+      "latin_support": false
+    },
+    {
+      "id": "med-chemical-synthesis-record",
+      "name": "Chemical Synthesis Record",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_chemical_synthesis_record",
+      "description": "Record reagents, procedure, yield, and characterisation for a synthesis.",
+      "latin_support": false
+    },
+    {
+      "id": "med-spectroscopy-report",
+      "name": "Spectroscopy Report",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_spectroscopy_report",
+      "description": "Present acquisition details and interpretation of a spectrum.",
+      "latin_support": false
+    },
+    {
+      "id": "med-environmental-sample-log",
+      "name": "Environmental Sample Log",
+      "bundle": "biomed-classical",
+      "audience": "pi_labs",
+      "i18n_key": "template.med_environmental_sample_log",
+      "description": "Track field sampling, preservation, analysis, and chain of custody.",
+      "latin_support": false
+    },
+    {
+      "id": "med-histology-atlas-note",
+      "name": "Histology Atlas Note",
+      "bundle": "biomed-classical",
+      "audience": "students",
+      "i18n_key": "template.med_histology_atlas_note",
+      "description": "Describe tissue architecture and staining features for an atlas plate.",
+      "latin_support": true
+    },
+    {
+      "id": "med-radiology-report",
+      "name": "Radiology Report",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_radiology_report",
+      "description": "Structure an imaging report from indication through impression.",
+      "latin_support": false
+    },
+    {
+      "id": "med-pathology-report",
+      "name": "Pathology Report",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_pathology_report",
+      "description": "Compile gross, microscopic, and diagnostic findings for a specimen.",
+      "latin_support": true
+    },
+    {
+      "id": "med-nursing-care-plan",
+      "name": "Nursing Care Plan",
+      "bundle": "biomed-classical",
+      "audience": "everyone",
+      "i18n_key": "template.med_nursing_care_plan",
+      "description": "Set out assessment, goals, interventions, and evaluation for care.",
+      "latin_support": false
+    },
+    {
+      "id": "med-public-health-outbreak-note",
+      "name": "Public Health Outbreak Note",
+      "bundle": "biomed-classical",
+      "audience": "everyone",
+      "i18n_key": "template.med_public_health_outbreak_note",
+      "description": "Document an outbreak event, case definition, response, and follow-up.",
+      "latin_support": false
+    },
+    {
+      "id": "med-meta-analysis-protocol",
+      "name": "Meta-analysis Protocol",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_meta_analysis_protocol",
+      "description": "Specify sources, inclusion, extraction, and statistics before pooling data.",
+      "latin_support": false
+    },
+    {
+      "id": "med-prisma-flow-sheet",
+      "name": "PRISMA Flow Sheet",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_prisma_flow_sheet",
+      "description": "Track records through identification, screening, eligibility, and inclusion.",
+      "latin_support": false
+    },
+    {
+      "id": "med-systematic-review-data-extraction",
+      "name": "Systematic Review Data Extraction Form",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "i18n_key": "template.med_systematic_review_data_extraction",
+      "description": "Define extraction fields, outcomes, and quality checks for included studies.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-quantum-mechanics-note",
+      "name": "Quantum Mechanics Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_quantum_mechanics_note",
+      "description": "Provides an Org-mode skeleton for organizing a quantum-mechanics derivation from definitions to verification.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-optics-lab-log",
+      "name": "Optics Bench Lab Log",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_optics_lab_log",
+      "description": "Structures an optics bench session with alignment steps, measured quantities, and unit checks.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-thermodynamics-cycle-note",
+      "name": "Thermodynamics Cycle Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_thermodynamics_cycle_note",
+      "description": "Records the system boundary, process legs, and first- and second-law expressions for a thermodynamic cycle.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-particle-physics-event-note",
+      "name": "Particle Event Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_particle_physics_event_note",
+      "description": "Documents event selection, reconstruction, and observable definitions for a particle-physics analysis.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-condensed-matter-note",
+      "name": "Condensed Matter Measurement Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_condensed_matter_note",
+      "description": "Organizes sample preparation, probe conditions, and data reduction for a condensed-matter measurement.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-astrophysics-model-note",
+      "name": "Astrophysical Model Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_astrophysics_model_note",
+      "description": "Frames assumptions, governing equations, and derived predictions for an astrophysical model.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-theorem-proof",
+      "name": "Theorem Proof Template",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_theorem_proof",
+      "description": "Guides a rigorous proof write-up from statement and hypotheses through the argument.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-algebra-worksheet",
+      "name": "Algebra Practice Worksheet",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_algebra_worksheet",
+      "description": "Provides a structured worksheet with warm-up, core, and extension algebra exercises.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-topology-note",
+      "name": "Point-Set Topology Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_topology_note",
+      "description": "Captures definitions, example spaces, and a proof sketch in point-set topology.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-numerical-methods-note",
+      "name": "Numerical Methods Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_numerical_methods_note",
+      "description": "Documents discretization, step size, and truncation and roundoff error for a numerical scheme.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-statistics-report",
+      "name": "Statistical Analysis Report",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_statistics_report",
+      "description": "Organizes a research question, statistical model, and inference with diagnostics.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-probability-model",
+      "name": "Probability Model Specification",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_probability_model",
+      "description": "Specifies a sample space, probability law, and derived expectations for a model.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-algorithm-analysis",
+      "name": "Algorithm Analysis Note",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_algorithm_analysis",
+      "description": "Records pseudocode, a correctness invariant, and time and space bounds for an algorithm.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-system-design-spec",
+      "name": "System Design Specification",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_system_design_spec",
+      "description": "Defines requirements, component boundaries, and design trade-offs for a software system.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-ml-experiment-log",
+      "name": "Machine Learning Experiment Log",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_ml_experiment_log",
+      "description": "Tracks a hypothesis, hyperparameters, seeds, and metrics for a reproducible ML run.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-neural-network-report",
+      "name": "Neural Network Report",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_neural_network_report",
+      "description": "Documents architecture, training choices, and evaluation protocol for a neural network.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-data-pipeline-spec",
+      "name": "Data Pipeline Specification",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_data_pipeline_spec",
+      "description": "Describes sources, transforms, and output schemas for a data pipeline.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-database-schema",
+      "name": "Database Schema Note",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_database_schema",
+      "description": "Captures entities, keys, cardinalities, and indexing decisions for a relational schema.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-api-spec",
+      "name": "API Specification",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_api_spec",
+      "description": "Defines endpoints, request and response contracts, and error codes for an API.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-security-audit",
+      "name": "Security Audit Checklist",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_security_audit",
+      "description": "Organizes scope, findings, severity rationale, and remediation for a security audit.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-compiler-note",
+      "name": "Compiler Design Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_compiler_note",
+      "description": "Outlines front end, intermediate representation, and back end stages of a compiler.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-distributed-systems-note",
+      "name": "Distributed Systems Note",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_distributed_systems_note",
+      "description": "Frames the failure model, message flow, and safety and liveness claims of a distributed protocol.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-mechanical-design-note",
+      "name": "Mechanical Design Note",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_mechanical_design_note",
+      "description": "Records loads, geometry, and stress and deflection checks for a mechanical design.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-electrical-circuit-note",
+      "name": "Electrical Circuit Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_electrical_circuit_note",
+      "description": "Documents netlist, component ratings, and DC or AC analysis for a circuit.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-signal-processing-note",
+      "name": "Signal Processing Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_signal_processing_note",
+      "description": "Organizes signal parameters, transform choice, and diagnostic validation for signal processing.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-control-systems-note",
+      "name": "Control Systems Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_control_systems_note",
+      "description": "Captures plant model, controller law, and step-response performance for a control loop.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-robotics-experiment",
+      "name": "Robotics Experiment Log",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_robotics_experiment",
+      "description": "Logs platform setup, task definition, and trial conditions for a robotics experiment.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-materials-testing",
+      "name": "Materials Testing Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_materials_testing",
+      "description": "Structures specimen details, test protocol, and stress-strain observations for materials testing.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-bayer-catalogue",
+      "name": "Bayer Star Catalogue Template",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_bayer_catalogue",
+      "description": "Organizes Bayer designations, coordinates, and photometry for a star-catalogue entry.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-constellation-note",
+      "name": "Constellation Study Note",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_constellation_note",
+      "description": "Records constellation boundaries, named members, and context for a constellation study.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-orbital-elements",
+      "name": "Orbital Elements Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_orbital_elements",
+      "description": "Frames epoch, six Keplerian elements, and two-body propagation for an orbit.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-variable-star-observation",
+      "name": "Variable Star Observation Log",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_variable_star_observation",
+      "description": "Logs target, session setup, comparison stars, and time-series magnitudes for a variable star.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-exoplanet-transit-report",
+      "name": "Exoplanet Transit Report",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_exoplanet_transit_report",
+      "description": "Documents light-curve preparation and transit model parameters for an exoplanet candidate.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-classical-text-study",
+      "name": "Classical Astronomy Text Study",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_classical_text_study",
+      "description": "Structures a source passage, translation, and modern reading of a classical astronomy text.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-stellar-spectrum-note",
+      "name": "Stellar Spectral Classification Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_stellar_spectrum_note",
+      "description": "Captures diagnostic lines and classification rationale for a stellar spectrum.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-galactic-coordinates",
+      "name": "Coordinate Transformation Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_galactic_coordinates",
+      "description": "Records the rotation steps that map equatorial coordinates to galactic coordinates.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-telescope-log",
+      "name": "Observing Session Log",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_telescope_log",
+      "description": "Logs site conditions, instrument setup, targets, and exposures for a telescope session.",
+      "latin_support": true
+    },
+    {
+      "id": "tech-cognitive-experiment-design",
+      "name": "Cognitive Experiment Design",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_cognitive_experiment_design",
+      "description": "Defines a research question, randomized conditions, and participant criteria for a cognitive experiment.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-fmri-report",
+      "name": "fMRI Study Report",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_fmri_report",
+      "description": "Organizes acquisition, preprocessing, contrasts, and statistical model for an fMRI study.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-behavioural-study",
+      "name": "Behavioural Study Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_behavioural_study",
+      "description": "Records task structure, dependent measures, and statistical approach for a behavioural study.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-computational-neuro-model",
+      "name": "Computational Neuroscience Model Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_computational_neuro_model",
+      "description": "Documents a neuron or network model, its parameters, and the simulation protocol.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-eeg-experiment",
+      "name": "EEG Experiment Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_eeg_experiment",
+      "description": "Captures electrode montage, event timing, and ERP or time-frequency analysis for EEG.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-psychophysics-study",
+      "name": "Psychophysics Study Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_psychophysics_study",
+      "description": "Frames stimuli, psychometric procedure, and fitted function for a psychophysics study.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-neuroimaging-preprocessing",
+      "name": "Neuroimaging Preprocessing Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_neuroimaging_preprocessing",
+      "description": "Lists raw inputs, preprocessing order, and quality-control metrics for neuroimaging data.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-lagrangian-mechanics",
+      "name": "Lagrangian Mechanics Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_lagrangian_mechanics",
+      "description": "Derives equations of motion from generalized coordinates and a Lagrangian.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-statistical-mechanics",
+      "name": "Statistical Mechanics Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_statistical_mechanics",
+      "description": "Records ensemble choice, partition function, and derived thermodynamic relations.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-electromagnetism-boundary",
+      "name": "Electromagnetic Boundary Value Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_electromagnetism_boundary",
+      "description": "States boundary geometry, Maxwell conditions, and a solution method for an electromagnetic problem.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-fluid-dynamics-lab",
+      "name": "Fluid Dynamics Lab Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_fluid_dynamics_lab",
+      "description": "Organizes apparatus, flow regime, and velocity and pressure measurements for a fluid lab.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-linear-algebra-eigen",
+      "name": "Linear Algebra Eigenproblem Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_linear_algebra_eigen",
+      "description": "Works through the spectrum and eigenbasis of a matrix.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-complex-analysis",
+      "name": "Complex Analysis Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_complex_analysis",
+      "description": "Evaluates a contour integral using singularities and residues.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-differential-geometry",
+      "name": "Differential Geometry Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_differential_geometry",
+      "description": "Records manifold charts, metric components, and a curvature computation.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-optimization-formulation",
+      "name": "Optimization Problem Formulation",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_optimization_formulation",
+      "description": "Formulates decision variables, objective, and feasible constraints for an optimization problem.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-os-scheduling-note",
+      "name": "Operating Systems Scheduling Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_os_scheduling_note",
+      "description": "Analyzes a scheduling policy against a workload using latency and fairness metrics.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-network-protocol-note",
+      "name": "Network Protocol Analysis Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_network_protocol_note",
+      "description": "Examines a protocol layer through header fields and its message state machine.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-architecture-decision",
+      "name": "Architecture Decision Record",
+      "bundle": "technical",
+      "audience": "developers",
+      "i18n_key": "template.tech_architecture_decision",
+      "description": "Captures context, decision, and consequences for a software architecture choice.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-formal-verification",
+      "name": "Formal Verification Note",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_formal_verification",
+      "description": "States a formal property, system model, and proof or checking method.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-information-retrieval",
+      "name": "Information Retrieval Experiment",
+      "bundle": "technical",
+      "audience": "researchers",
+      "i18n_key": "template.tech_information_retrieval",
+      "description": "Describes corpus, ranking model, and evaluation for an information retrieval experiment.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-structural-mechanics",
+      "name": "Structural Mechanics Note",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_structural_mechanics",
+      "description": "Models geometry, supports, and load cases with displacement and stress results.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-thermal-systems",
+      "name": "Thermal Systems Design Note",
+      "bundle": "technical",
+      "audience": "everyone",
+      "i18n_key": "template.tech_thermal_systems",
+      "description": "Frames heat load, thermal resistance network, and a measurement plan for validation.",
+      "latin_support": false
+    },
+    {
+      "id": "tech-power-systems",
+      "name": "Power Systems Note",
+      "bundle": "technical",
+      "audience": "students",
+      "i18n_key": "template.tech_power_systems",
+      "description": "Sets up network topology, component models, and a load-flow or fault study.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-engineering-thesis",
+      "name": "Nordic Engineering Thesis",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.engineering-thesis",
+      "description": "A structured skeleton for an engineering thesis covering design, implementation, and evaluation.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-science-thesis",
+      "name": "Baltic Science Thesis",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.science-thesis",
+      "description": "A lab-oriented science thesis template with methods, results, and reproducibility checks.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-humanities-dissertation",
+      "name": "Highland Humanities Dissertation",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.humanities-dissertation",
+      "description": "An argument-led dissertation template for humanities research and critical analysis.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-medical-thesis",
+      "name": "Coastal Medical Thesis",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.medical-thesis",
+      "description": "A clinical research thesis skeleton with ethics, consent, and structured reporting prompts.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-phd-monograph",
+      "name": "Northern Doctoral Monograph",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.phd-monograph",
+      "description": "A long-form doctoral monograph layout built around an original central claim.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-msc-report",
+      "name": "Fjord M.Sc. Report",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.msc-report",
+      "description": "A concise master of science report template for a bounded research project.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-ma-thesis",
+      "name": "Boreal M.A. Thesis",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.ma-thesis",
+      "description": "A master of arts thesis template organised around a clear interpretive argument.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-bachelor-project",
+      "name": "Lowland Bachelor Project",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.bachelor-project",
+      "description": "A bachelor-level project report with requirements, delivery, and reflection sections.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-capstone-report",
+      "name": "Meridian Capstone Report",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.capstone-report",
+      "description": "A team capstone report template for a stakeholder-facing project deliverable.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-thesis-declaration",
+      "name": "Thesis Declaration Page",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.thesis-declaration",
+      "description": "A neutral declaration page skeleton for originality, authorship, and ethics confirmation.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-abstract-summary",
+      "name": "Abstract and Summary Template",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.abstract-summary",
+      "description": "A flexible abstract template with a structured summary and a plain-language lay version.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-literature-review-chapter",
+      "name": "Literature Review Chapter",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.literature-review-chapter",
+      "description": "A chapter skeleton that synthesises sources and makes the research gap explicit.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-methodology-chapter",
+      "name": "Methodology Chapter",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.methodology-chapter",
+      "description": "A detailed methodology chapter covering design, data, analysis, validity, and ethics.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-results-chapter",
+      "name": "Results Chapter",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.results-chapter",
+      "description": "A results chapter layout that presents findings in a clear, verifiable order.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-discussion-chapter",
+      "name": "Discussion Chapter",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.discussion-chapter",
+      "description": "A discussion chapter that interprets findings, compares prior work, and states limitations.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-appendix-pack",
+      "name": "Appendix Pack",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.appendix-pack",
+      "description": "A structured appendix pack for instruments, supplementary outputs, permissions, and data dictionaries.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-bibliography-style",
+      "name": "Bibliography Style Guide",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.bibliography-style",
+      "description": "A referencing guide covering in-text citations, reference lists, and digital sources.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-front-matter-pack",
+      "name": "Front Matter Pack",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.front-matter-pack",
+      "description": "A complete front matter bundle with title page, declaration, abstract, contents, and abbreviations.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-submission-checklist",
+      "name": "Thesis Submission Checklist",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.submission-checklist",
+      "description": "A pre-submission checklist covering document integrity, references, ethics, and forms.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-oral-defence-outline",
+      "name": "Oral Defence Outline",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.oral-defence-outline",
+      "description": "A timed oral defence outline with a contribution summary and anticipated exam questions.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-conference-talk",
+      "name": "Conference Talk Deck",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.conference-talk",
+      "description": "A short conference talk deck with one clear claim per results slide.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-defense-deck",
+      "name": "Defense Deck",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.defense-deck",
+      "description": "A committee-facing defense deck that links the research question to evidence and contributions.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-poster-a0",
+      "name": "A0 Research Poster",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.poster-a0",
+      "description": "An A0 poster layout for presenting a study at a large-format conference session.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-poster-a1",
+      "name": "A1 Research Poster",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.poster-a1",
+      "description": "A compact A1 poster layout tuned for a shorter reading distance.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-lightning-talk",
+      "name": "Lightning Talk Deck",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.lightning-talk",
+      "description": "A five-slide lightning talk structure built for a strict time limit.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-lab-meeting-slides",
+      "name": "Lab Meeting Slides",
+      "bundle": "university",
+      "audience": "pi_labs",
+      "i18n_key": "template.uni.lab-meeting-slides",
+      "description": "A recurring lab meeting slide structure for progress, problems, and requested feedback.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-thesis-defense-slides",
+      "name": "Thesis Defense Slides",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.thesis-defense-slides",
+      "description": "A thesis defense slide set aligned chapter by chapter with the written dissertation.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-research-talk",
+      "name": "Research Talk Outline",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.research-talk",
+      "description": "A narrative research talk outline that moves from a motivating story to a memorable takeaway.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-technical-demo-deck",
+      "name": "Technical Demo Deck",
+      "bundle": "university",
+      "audience": "developers",
+      "i18n_key": "template.uni.technical-demo-deck",
+      "description": "A demo deck skeleton covering architecture, live steps, performance, and a backup plan.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-project-pitch",
+      "name": "Project Pitch Deck",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.project-pitch",
+      "description": "A concise project pitch covering the problem, solution, evidence, team, plan, and ask.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-seminar-slides",
+      "name": "Seminar Slides",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.seminar-slides",
+      "description": "A seminar slide structure suited to a general academic audience and discussion.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-workshop-handout",
+      "name": "Workshop Handout",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.workshop-handout",
+      "description": "A workshop handout with a schedule, two activities, worksheets, and take-home notes.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-slide-notes",
+      "name": "Slide Notes Template",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.slide-notes",
+      "description": "A speaker notes template pairing each slide with spoken lines, timing, and backup answers.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-figure-pack",
+      "name": "Figure Pack",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.figure-pack",
+      "description": "A figure pack that tracks captions, panel labels, export settings, and placement in the text.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-table-pack",
+      "name": "Table Pack",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.table-pack",
+      "description": "A table pack standardising headings, units, footnotes, and statistical marking.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-annual-lab-report",
+      "name": "Annual Lab Report",
+      "bundle": "university",
+      "audience": "pi_labs",
+      "i18n_key": "template.uni.annual-lab-report",
+      "description": "An annual lab report covering activities, outputs, people, challenges, and the next-year plan.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-project-report",
+      "name": "Project Report",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.project-report",
+      "description": "A general project report with objectives, methodology, findings, and recommendations.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-internship-report",
+      "name": "Internship Report",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.internship-report",
+      "description": "An internship report that records duties, skills gained, and reflection on the placement.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-field-report",
+      "name": "Field Report",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.field-report",
+      "description": "A fieldwork report capturing site conditions, methods, observations, and follow-up actions.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-technical-report",
+      "name": "Technical Report",
+      "bundle": "university",
+      "audience": "developers",
+      "i18n_key": "template.uni.technical-report",
+      "description": "A technical report for a system or algorithm with design, implementation, and benchmark sections.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-feasibility-study",
+      "name": "Feasibility Study",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.feasibility-study",
+      "description": "A feasibility study comparing options across technical, financial, and risk dimensions.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-case-study",
+      "name": "Case Study Report",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.case-study",
+      "description": "A case study report that describes a bounded case, its evidence, and lessons learned.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-literature-survey",
+      "name": "Literature Survey",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.literature-survey",
+      "description": "A literature survey that classifies sources, synthesises consensus, and identifies gaps.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-systematic-map",
+      "name": "Systematic Map Report",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.systematic-map",
+      "description": "A systematic map report following a pre-specified protocol for searching, screening, and charting.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-data-paper",
+      "name": "Data Paper",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.data-paper",
+      "description": "A data paper describing a dataset, its collection methods, structure, and reuse potential.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-reproducibility-report",
+      "name": "Reproducibility Report",
+      "bundle": "university",
+      "audience": "developers",
+      "i18n_key": "template.uni.reproducibility-report",
+      "description": "A reproducibility report recording environment, steps, deviations, and discrepancies.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-software-paper",
+      "name": "Software Paper",
+      "bundle": "university",
+      "audience": "developers",
+      "i18n_key": "template.uni.software-paper",
+      "description": "A software paper covering design, functionality, performance, and reuse of a tool.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-research-note",
+      "name": "Research Note",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.research-note",
+      "description": "A short research note built around a single observation, finding, or point.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-short-communication",
+      "name": "Short Communication",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.short-communication",
+      "description": "A short communication format for a single central result with minimal context.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-policy-brief",
+      "name": "Policy Brief",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.policy-brief",
+      "description": "A policy brief translating evidence into options, a recommendation, and implementation steps.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-cv",
+      "name": "Academic CV",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.cv",
+      "description": "An academic Curriculum Vitae layout for education, appointments, publications, and service.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-cover-letter",
+      "name": "Academic Cover Letter",
+      "bundle": "university",
+      "audience": "everyone",
+      "i18n_key": "template.uni.cover-letter",
+      "description": "An academic cover letter structure linking your work to a specific role and team.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-recommendation-letter",
+      "name": "Recommendation Letter",
+      "bundle": "university",
+      "audience": "pi_labs",
+      "i18n_key": "template.uni.recommendation-letter",
+      "description": "A recommendation letter skeleton for an honest, evidence-based assessment of a candidate.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-grant-application",
+      "name": "Grant Application Outline",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.grant-application",
+      "description": "A grant application outline covering need, objectives, method, novelty, impact, and team.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-grant-budget",
+      "name": "Grant Budget Template",
+      "bundle": "university",
+      "audience": "pi_labs",
+      "i18n_key": "template.uni.grant-budget",
+      "description": "A grant budget template itemising personnel, equipment, travel, overheads, and contingency.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-ethics-application",
+      "name": "Ethics Application Outline",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.ethics-application",
+      "description": "An ethics application outline addressing participants, consent, data protection, risks, and benefits.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-data-management-plan",
+      "name": "Data Management Plan",
+      "bundle": "university",
+      "audience": "researchers",
+      "i18n_key": "template.uni.data-management-plan",
+      "description": "A data management plan describing collection, standards, storage, sharing, and responsibilities.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-collaboration-agreement",
+      "name": "Collaboration Agreement Outline",
+      "bundle": "university",
+      "audience": "pi_labs",
+      "i18n_key": "template.uni.collaboration-agreement",
+      "description": "A collaboration agreement outline covering contributions, IP, publications, and confidentiality.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-supervisor-meeting-notes",
+      "name": "Supervisor Meeting Notes",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.supervisor-meeting-notes",
+      "description": "Supervisor meeting notes recording progress, feedback, actions, and the next agenda.",
+      "latin_support": false
+    },
+    {
+      "id": "uni-thesis-progress-log",
+      "name": "Thesis Progress Log",
+      "bundle": "university",
+      "audience": "students",
+      "i18n_key": "template.uni.thesis-progress-log",
+      "description": "A thesis progress log tracking milestones, weekly work, chapter status, and risks.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-rfc",
+      "name": "RFC",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.rfc",
+      "description": "Structure a request for comments that explains a proposed change and invites stakeholder consensus.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-adr",
+      "name": "Architecture Decision Record",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.adr",
+      "description": "Record a single architectural decision with its context, rationale, and consequences.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-architecture-decision-log",
+      "name": "Architecture Decision Log",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.architecture-decision-log",
+      "description": "Maintain a chronological ledger of architectural decisions and how they relate to each other.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-api-specification",
+      "name": "API Specification",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.api-specification",
+      "description": "Document an API's authentication, endpoints, payloads, and error behaviour for consumers.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-system-design-doc",
+      "name": "System Design Document",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.system-design-doc",
+      "description": "Describe a system's components, data flow, and trade-offs against stated requirements.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-technical-specification",
+      "name": "Technical Specification",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.technical-specification",
+      "description": "Define what a feature must do, its interfaces, and the constraints it must respect.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-code-review-checklist",
+      "name": "Code Review Checklist",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.code-review-checklist",
+      "description": "Give reviewers a consistent set of checks for correctness, readability, security, and testing.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-incident-report",
+      "name": "Incident Report",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.incident-report",
+      "description": "Capture the timeline, impact, and containment of an operational incident while details are fresh.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-postmortem",
+      "name": "Postmortem",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.postmortem",
+      "description": "Analyse an incident's root cause and assign blameless follow-up actions.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-runbook",
+      "name": "Runbook",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.runbook",
+      "description": "Provide an operator with the prerequisites, ordered steps, and rollback for a routine procedure.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-design-doc",
+      "name": "Design Document",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.design-doc",
+      "description": "Explain the problem, goals, and chosen approach for a proposed solution.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-migration-plan",
+      "name": "Migration Plan",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.migration-plan",
+      "description": "Plan a safe transition from a current system or dataset to a defined target state.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-test-plan",
+      "name": "Test Plan",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.test-plan",
+      "description": "Set out the scope, strategy, cases, and exit criteria for testing a release.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-security-review",
+      "name": "Security Review",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.security-review",
+      "description": "Document threats, controls, and vulnerabilities found during a component security review.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-performance-report",
+      "name": "Performance Report",
+      "bundle": "professional",
+      "audience": "developers",
+      "i18n_key": "nordic.template.performance-report",
+      "description": "Present measured performance results, their analysis, and recommended optimisations.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-consulting-report",
+      "name": "Consulting Report",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.consulting-report",
+      "description": "Deliver evidence-based findings and prioritised recommendations to a client.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-market-research-note",
+      "name": "Market Research Note",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.market-research-note",
+      "description": "Summarise a focused market question, its evidence, and the implications of the findings.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-product-brief",
+      "name": "Product Brief",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.product-brief",
+      "description": "Frame a product idea with the customer problem, target audience, and success metrics.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-grant-proposal",
+      "name": "Grant Proposal",
+      "bundle": "professional",
+      "audience": "pi_labs",
+      "i18n_key": "nordic.template.grant-proposal",
+      "description": "Present a fundable research plan with aims, approach, and alignment to the call.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-institutional-proposal",
+      "name": "Institutional Proposal",
+      "bundle": "professional",
+      "audience": "pi_labs",
+      "i18n_key": "nordic.template.institutional-proposal",
+      "description": "Outline an institutional initiative with objectives, activities, and resource needs.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-project-charter",
+      "name": "Project Charter",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.project-charter",
+      "description": "Formally authorise a project by defining its purpose, scope, and governance.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-stakeholder-report",
+      "name": "Stakeholder Report",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.stakeholder-report",
+      "description": "Keep stakeholders informed of progress, achievements, issues, and next steps.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-annual-report",
+      "name": "Annual Report",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.annual-report",
+      "description": "Summarise an organisation's activities, impact, and outlook for a reporting year.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-workshop-proposal",
+      "name": "Workshop Proposal",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.workshop-proposal",
+      "description": "Propose a workshop with a clear rationale, audience, agenda, and expected outcomes.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-conference-submission",
+      "name": "Conference Submission",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.conference-submission",
+      "description": "Draft a conference abstract that states the contribution, methods, and main results.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-journal-cover-letter",
+      "name": "Journal Cover Letter",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.journal-cover-letter",
+      "description": "Introduce a manuscript to an editor and explain its fit, contribution, and declarations.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-rebuttal-letter",
+      "name": "Rebuttal Letter",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.rebuttal-letter",
+      "description": "Respond formally to a rejection by addressing criticisms and citing revised evidence.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-reviewer-response",
+      "name": "Reviewer Response",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.reviewer-response",
+      "description": "Answer reviewer comments point by point and map each reply to manuscript changes.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-editorial-report",
+      "name": "Editorial Report",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.editorial-report",
+      "description": "Summarise a manuscript's merits and concerns alongside a clear recommendation.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-research-press-release",
+      "name": "Research Press Release",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.research-press-release",
+      "description": "Translate a study into accurate plain-language news with an attributed quote.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-academic-cv",
+      "name": "Academic CV",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.academic-cv",
+      "description": "Present education, research, publications, and honours in a scholarly format.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-tech-cv",
+      "name": "Technical CV",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.tech-cv",
+      "description": "Showcase technical roles, skills, and project outcomes for engineering employers.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-research-statement",
+      "name": "Research Statement",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.research-statement",
+      "description": "Connect past research, a future agenda, and institutional fit in one narrative.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-personal-statement",
+      "name": "Personal Statement",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.personal-statement",
+      "description": "Explain your motivation, background, goals, and fit for a programme or role.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-scholarship-essay",
+      "name": "Scholarship Essay",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.scholarship-essay",
+      "description": "Build a focused essay that answers the prompt and shows how the award will be used.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-internship-report",
+      "name": "Internship Report",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.internship-report",
+      "description": "Document an internship's role, work, and learning outcomes for academic credit.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-cover-letter",
+      "name": "Cover Letter",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.cover-letter",
+      "description": "Tailor evidence and motivation to a specific role in a concise application letter.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-linkedin-summary-outline",
+      "name": "LinkedIn Summary Outline",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.linkedin-summary-outline",
+      "description": "Outline a professional profile summary with a headline, expertise, and highlights.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-portfolio-case-study",
+      "name": "Portfolio Case Study",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.portfolio-case-study",
+      "description": "Narrate a project's challenge, your role, process, and measurable outcome.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-interview-prep-notes",
+      "name": "Interview Prep Notes",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.interview-prep-notes",
+      "description": "Organise research, stories, technical topics, and questions ahead of an interview.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-literature-matrix",
+      "name": "Literature Matrix",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.literature-matrix",
+      "description": "Compare sources side by side by method, findings, and limitations to spot gaps.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-annotated-bibliography",
+      "name": "Annotated Bibliography",
+      "bundle": "professional",
+      "audience": "students",
+      "i18n_key": "nordic.template.annotated-bibliography",
+      "description": "List sources with concise summaries and evaluations of relevance and credibility.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-research-diary",
+      "name": "Research Diary",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.research-diary",
+      "description": "Log dated research sessions, observations, and planned follow-up actions.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-hypothesis-tracker",
+      "name": "Hypothesis Tracker",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.hypothesis-tracker",
+      "description": "Track a testable hypothesis, its predictions, and the evidence that confirms or refutes it.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-experiment-planner",
+      "name": "Experiment Planner",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.experiment-planner",
+      "description": "Specify an experiment's variables, protocol, and planned analysis before running it.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-data-dictionary",
+      "name": "Data Dictionary",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.data-dictionary",
+      "description": "Define dataset fields, types, allowed values, and relationships for consistent use.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-reproducibility-checklist",
+      "name": "Reproducibility Checklist",
+      "bundle": "professional",
+      "audience": "researchers",
+      "i18n_key": "nordic.template.reproducibility-checklist",
+      "description": "Verify that data, code, and protocol let an independent researcher repeat the work.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-glossary",
+      "name": "Glossary",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.glossary",
+      "description": "Collect consistent, cited definitions of terms for a domain or project.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-timeline-gannt-log",
+      "name": "Timeline and Gantt Log",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.timeline-gannt-log",
+      "description": "Track milestones, task durations, dependencies, owners, and progress over time.",
+      "latin_support": false
+    },
+    {
+      "id": "pro-risk-register",
+      "name": "Risk Register",
+      "bundle": "professional",
+      "audience": "everyone",
+      "i18n_key": "nordic.template.risk-register",
+      "description": "Record risks with likelihood, impact, mitigation, contingency, and review status.",
+      "latin_support": false
     }
   ]
 }

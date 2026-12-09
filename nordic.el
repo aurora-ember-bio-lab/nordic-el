@@ -71,8 +71,9 @@
   (let (result)
     (dolist (key '("free" "locked"))
       (dolist (entry (nordic--template-entries key))
-        (when (gethash "latin_support" entry)
-          (push (cons key entry) result))))
+        (let ((flag (gethash "latin_support" entry)))
+          (when (and flag (not (memq flag '(:false :json-false))))
+            (push (cons key entry) result)))))
     (nreverse result)))
 
 (defun nordic-latin-template-list ()

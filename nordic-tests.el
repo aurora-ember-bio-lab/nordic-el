@@ -110,18 +110,18 @@
         (nordic-university-presets-file "/tmp/nordic-el-test/presets/universities.json")
         (nordic--template-cache nil)
         (nordic-vault-root nordic-test-root))
-    (should (= 10 (length (nordic--template-entries "free"))))
-    (should (= 24 (length (nordic--template-entries "locked"))))
+    (should (= 20 (length (nordic--template-entries "free"))))
+    (should (= 200 (length (nordic--template-entries "locked"))))
     (should (= 16 (length (gethash "languages" (nordic--template-catalog)))))
     (should (= 5 (length (gethash "presets" (nordic-university-presets)))))
-    (should (= 6 (length (nordic-templates-with-latin))))
+    (should (= 25 (length (nordic-templates-with-latin))))
     (nordic-vault-create-project "tpl" "Templates")
-    (nordic-template-new "IEEE Conference / Journal Paper")
+    (nordic-template-new "Clinical Case Report")
     (let ((content (nordic-vault--read-file
-                    (expand-file-name "notes/ieee-paper.org"
+                    (expand-file-name "notes/med-clinical-case-report.org"
                                       (nordic-vault-project-dir "tpl")))))
-      (should (string-match-p "IEEE Paper" content))
-      (should (string-match-p "Abstract" content)))))
+      (should (string-match-p "\\[INSERT" content))
+      (should (string-match-p "Purpose" content)))))
 
 (ert-deftest nordic-test-template-import ()
   (let ((nordic-api-request-function #'nordic-test-fake-http)
