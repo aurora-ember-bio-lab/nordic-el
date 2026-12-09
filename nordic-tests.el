@@ -110,6 +110,7 @@
     (should (= 22 (length (nordic--template-entries "locked"))))
     (should (= 16 (length (gethash "languages" (nordic--template-catalog)))))
     (should (= 5 (length (gethash "presets" (nordic-university-presets)))))
+    (should (= 6 (length (nordic-templates-with-latin))))
     (nordic-vault-create-project "tpl" "Templates")
     (nordic-template-new "IEEE Conference / Journal Paper")
     (let ((content (nordic-vault--read-file

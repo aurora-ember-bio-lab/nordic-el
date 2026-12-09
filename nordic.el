@@ -66,6 +66,31 @@
     (when raw
       (json-parse-string raw :object-type 'hash-table :array-type 'list))))
 
+(defun nordic-templates-with-latin ()
+  "Return free and locked templates that support Latin terminology."
+  (let (result)
+    (dolist (key '("free" "locked"))
+      (dolist (entry (nordic--template-entries key))
+        (when (gethash "latin_support" entry)
+          (push (cons key entry) result))))
+    (nreverse result)))
+
+(defun nordic-latin-template-list ()
+  "Show Latin-aware templates and their tier."
+  (interactive)
+  (let ((lines (mapcar (lambda (pair)
+                         (format "[%s] %s"
+                                 (if (string= (car pair) "free") "FREE" "LOCKED")
+                                 (gethash "name" (cdr pair))))
+                       (nordic-templates-with-latin))))
+    (if (not lines)
+        (message "Nordic: no Latin-aware templates")
+      (with-current-buffer (get-buffer-create "*Nordic Latin templates*")
+        (erase-buffer)
+        (insert (mapconcat #'identity lines "\n"))
+        (goto-char (point-min))
+        (display-buffer (current-buffer))))))
+
 (defun nordic-university-preset-list ()
   "Show available university formatting presets."
   (interactive)
@@ -131,6 +156,7 @@
 (define-key nordic-prefix-map "T" #'nordic-template-new)
 (define-key nordic-prefix-map "P" #'nordic-premium-templates)
 (define-key nordic-prefix-map "U" #'nordic-university-preset-list)
+(define-key nordic-prefix-map "L" #'nordic-latin-template-list)
 
 ;;;###autoload
 (define-minor-mode nordic-mode

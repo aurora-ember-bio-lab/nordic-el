@@ -1,6 +1,23 @@
 {
   "version": "0.1",
-  "languages": ["en", "fr", "de", "es", "it", "pt", "nl", "pl", "ru", "uk", "cs", "sv", "tr", "zh", "ja", "la"],
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "pl",
+    "ru",
+    "uk",
+    "cs",
+    "sv",
+    "tr",
+    "zh",
+    "ja",
+    "la"
+  ],
   "free": [
     {
       "id": "ieee-paper",
@@ -99,7 +116,8 @@
       "category": "medical",
       "i18n_key": "template.clinical_case",
       "description": "CARE-standard case report with Terminologia Anatomica macros.",
-      "body": "#+TITLE: Clinical Case Report\n* Abstract\n* Introduction\n* Case Presentation\n  - Anatomical terms: [INSERT TERMINOLOGIA ANATOMICA]\n* Investigations\n* Differential Diagnosis\n* Treatment\n* Outcome\n* Discussion\n* References\n"
+      "body": "#+TITLE: Clinical Case Report\n* Abstract\n* Introduction\n* Case Presentation\n  - Anatomical terms: [INSERT TERMINOLOGIA ANATOMICA]\n* Investigations\n* Differential Diagnosis\n* Treatment\n* Outcome\n* Discussion\n* References\n",
+      "latin_support": true
     },
     {
       "id": "bio-lab-log",
@@ -108,31 +126,168 @@
       "category": "laboratory",
       "i18n_key": "template.bio_lab_log",
       "description": "Lab notebook for strains, media and culture results.",
-      "body": "#+TITLE: Microbiology Log\n* Strain\n* Medium\n* Culture Conditions\n* Observations\n* Results\n* PubMed Links\n[INSERT DOI] [INSERT PMID]\n"
+      "body": "#+TITLE: Microbiology Log\n* Strain\n* Medium\n* Culture Conditions\n* Observations\n* Results\n* PubMed Links\n[INSERT DOI] [INSERT PMID]\n",
+      "latin_support": true
     }
   ],
   "locked": [
-    {"id": "nature-submission", "name": "Nature Submission Kit", "i18n_key": "template.nature", "bundle": "publication", "audience": "researchers"},
-    {"id": "science-submission", "name": "Science Submission Kit", "i18n_key": "template.science", "bundle": "publication", "audience": "researchers"},
-    {"id": "cell-submission", "name": "Cell Submission Kit", "i18n_key": "template.cell", "bundle": "publication", "audience": "researchers"},
-    {"id": "mit-thesis", "name": "MIT Thesis Style", "i18n_key": "template.mit_thesis", "bundle": "publication", "audience": "students"},
-    {"id": "oxford-thesis", "name": "Oxford Thesis Style", "i18n_key": "template.oxford_thesis", "bundle": "publication", "audience": "students"},
-    {"id": "trinity-thesis", "name": "Trinity Thesis Style", "i18n_key": "template.trinity_thesis", "bundle": "publication", "audience": "students"},
-    {"id": "springer-lncs", "name": "Springer LNCS Layout", "i18n_key": "template.lncs", "bundle": "publication", "audience": "researchers"},
-    {"id": "acm-proceedings", "name": "ACM Proceedings Layout", "i18n_key": "template.acm", "bundle": "publication", "audience": "developers"},
-    {"id": "patent-draft", "name": "Patent Application Draft", "i18n_key": "template.patent", "bundle": "publication", "audience": "researchers"},
-    {"id": "horizon-europe", "name": "Horizon Europe Full Proposal", "i18n_key": "template.horizon", "bundle": "team", "audience": "pi_labs"},
-    {"id": "nsf-proposal", "name": "NSF Proposal Pack", "i18n_key": "template.nsf", "bundle": "team", "audience": "pi_labs"},
-    {"id": "systematic-review-plus", "name": "PRISMA Review Kit", "i18n_key": "template.prisma", "bundle": "search", "audience": "researchers"},
-    {"id": "meta-analysis", "name": "Meta-Analysis Pack", "i18n_key": "template.meta_analysis", "bundle": "search", "audience": "researchers"},
-    {"id": "lab-protocol", "name": "Lab Protocol Pack", "i18n_key": "template.lab_protocol", "bundle": "team", "audience": "researchers"},
-    {"id": "beamer-theme-pack", "name": "Beamer / PPTX Theme Pack", "i18n_key": "template.beamer_pack", "bundle": "publication", "audience": "students"},
-    {"id": "poster-a0", "name": "Research Poster A0 / A1", "i18n_key": "template.poster", "bundle": "publication", "audience": "researchers"},
-    {"id": "industrial-report", "name": "Industrial Technical Report", "i18n_key": "template.industrial_report", "bundle": "team", "audience": "developers"},
-    {"id": "grant-budget", "name": "Grant Budget Workbook", "i18n_key": "template.grant_budget", "bundle": "team", "audience": "pi_labs"},
-    {"id": "pharma-protocol", "name": "Pharmacological & Formulation Protocol", "i18n_key": "template.pharma_protocol", "bundle": "biomed-classical", "audience": "researchers"},
-    {"id": "taxonomic-description", "name": "Taxonomic Description & Species Paper", "i18n_key": "template.taxonomy", "bundle": "biomed-classical", "audience": "researchers"},
-    {"id": "astronomical-catalog", "name": "Astronomical Catalog & Observation Note", "i18n_key": "template.astronomy", "bundle": "biomed-classical", "audience": "researchers"},
-    {"id": "critical-edition", "name": "Critical Edition & Archival Manuscript", "i18n_key": "template.critical_edition", "bundle": "biomed-classical", "audience": "researchers"}
+    {
+      "id": "nature-submission",
+      "name": "Nature Submission Kit",
+      "i18n_key": "template.nature",
+      "bundle": "publication",
+      "audience": "researchers"
+    },
+    {
+      "id": "science-submission",
+      "name": "Science Submission Kit",
+      "i18n_key": "template.science",
+      "bundle": "publication",
+      "audience": "researchers"
+    },
+    {
+      "id": "cell-submission",
+      "name": "Cell Submission Kit",
+      "i18n_key": "template.cell",
+      "bundle": "publication",
+      "audience": "researchers"
+    },
+    {
+      "id": "mit-thesis",
+      "name": "MIT Thesis Style",
+      "i18n_key": "template.mit_thesis",
+      "bundle": "publication",
+      "audience": "students"
+    },
+    {
+      "id": "oxford-thesis",
+      "name": "Oxford Thesis Style",
+      "i18n_key": "template.oxford_thesis",
+      "bundle": "publication",
+      "audience": "students"
+    },
+    {
+      "id": "trinity-thesis",
+      "name": "Trinity Thesis Style",
+      "i18n_key": "template.trinity_thesis",
+      "bundle": "publication",
+      "audience": "students"
+    },
+    {
+      "id": "springer-lncs",
+      "name": "Springer LNCS Layout",
+      "i18n_key": "template.lncs",
+      "bundle": "publication",
+      "audience": "researchers"
+    },
+    {
+      "id": "acm-proceedings",
+      "name": "ACM Proceedings Layout",
+      "i18n_key": "template.acm",
+      "bundle": "publication",
+      "audience": "developers"
+    },
+    {
+      "id": "patent-draft",
+      "name": "Patent Application Draft",
+      "i18n_key": "template.patent",
+      "bundle": "publication",
+      "audience": "researchers"
+    },
+    {
+      "id": "horizon-europe",
+      "name": "Horizon Europe Full Proposal",
+      "i18n_key": "template.horizon",
+      "bundle": "team",
+      "audience": "pi_labs"
+    },
+    {
+      "id": "nsf-proposal",
+      "name": "NSF Proposal Pack",
+      "i18n_key": "template.nsf",
+      "bundle": "team",
+      "audience": "pi_labs"
+    },
+    {
+      "id": "systematic-review-plus",
+      "name": "PRISMA Review Kit",
+      "i18n_key": "template.prisma",
+      "bundle": "search",
+      "audience": "researchers"
+    },
+    {
+      "id": "meta-analysis",
+      "name": "Meta-Analysis Pack",
+      "i18n_key": "template.meta_analysis",
+      "bundle": "search",
+      "audience": "researchers"
+    },
+    {
+      "id": "lab-protocol",
+      "name": "Lab Protocol Pack",
+      "i18n_key": "template.lab_protocol",
+      "bundle": "team",
+      "audience": "researchers"
+    },
+    {
+      "id": "beamer-theme-pack",
+      "name": "Beamer / PPTX Theme Pack",
+      "i18n_key": "template.beamer_pack",
+      "bundle": "publication",
+      "audience": "students"
+    },
+    {
+      "id": "poster-a0",
+      "name": "Research Poster A0 / A1",
+      "i18n_key": "template.poster",
+      "bundle": "publication",
+      "audience": "researchers"
+    },
+    {
+      "id": "industrial-report",
+      "name": "Industrial Technical Report",
+      "i18n_key": "template.industrial_report",
+      "bundle": "team",
+      "audience": "developers"
+    },
+    {
+      "id": "grant-budget",
+      "name": "Grant Budget Workbook",
+      "i18n_key": "template.grant_budget",
+      "bundle": "team",
+      "audience": "pi_labs"
+    },
+    {
+      "id": "pharma-protocol",
+      "name": "Pharmacological & Formulation Protocol",
+      "i18n_key": "template.pharma_protocol",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "latin_support": true
+    },
+    {
+      "id": "taxonomic-description",
+      "name": "Taxonomic Description & Species Paper",
+      "i18n_key": "template.taxonomy",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "latin_support": true
+    },
+    {
+      "id": "astronomical-catalog",
+      "name": "Astronomical Catalog & Observation Note",
+      "i18n_key": "template.astronomy",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "latin_support": true
+    },
+    {
+      "id": "critical-edition",
+      "name": "Critical Edition & Archival Manuscript",
+      "i18n_key": "template.critical_edition",
+      "bundle": "biomed-classical",
+      "audience": "researchers",
+      "latin_support": true
+    }
   ]
 }

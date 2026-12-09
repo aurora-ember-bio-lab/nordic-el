@@ -1,0 +1,62 @@
+{
+  "version": "0.1",
+  "currency": "EUR",
+  "principle": "Free source template, paid cloud compilation; account-bound Stripe Checkout with idempotent webhook credits.",
+  "tiers": [
+    {
+      "id": "free_core",
+      "name": "Free Core",
+      "share_of_catalog": 0.7,
+      "count_target": 350,
+      "price": 0,
+      "purpose": "SEO acquisition for researchers, thesis students, developers and medical/bio audiences.",
+      "includes": ["raw .org/.tex source", "local compilation", "10 starter templates in nordic.el"]
+    },
+    {
+      "id": "single_pro",
+      "name": "Single Pro Template",
+      "share_of_catalog": 0.2,
+      "count_target": 100,
+      "price_min": 9,
+      "price_max": 14,
+      "purpose": "Deadline-driven one-off purchase of journal-specific, defense or Latin-aware templates."
+    },
+    {
+      "id": "bundle",
+      "name": "Complete Kit / Bundle",
+      "share_of_catalog": 0.1,
+      "count_target": 50,
+      "price_min": 19,
+      "price_max": 29,
+      "purpose": "Highest-margin format: PhD Defense Bundle, Grant Kit, Bio/Med & Classical Pack."
+    },
+    {
+      "id": "pro_pass",
+      "name": "NordicLab Pro Pass",
+      "price_month": 15,
+      "price_year": 129,
+      "purpose": "All templates plus unlimited cloud PDF/DOCX compilation; anchor against single purchases."
+    },
+    {
+      "id": "lab_license",
+      "name": "Lab / Department License",
+      "price_min": 490,
+      "price_max": 1490,
+      "seats": 15,
+      "purpose": "B2B department license with a custom university template; no institutional logos bundled."
+    }
+  ],
+  "checkout": {
+    "mode": "account_bound",
+    "guest_checkout": false,
+    "reason": "License ownership, refunds and GDPR require an authenticated NordicLab account.",
+    "anchor": "When a single template is selected, show: buy forever vs Pro Pass for a month.",
+    "urgency_copy": "Verified against 2026 requirements - instant PDF/DOCX compilation."
+  },
+  "article_packs": [
+    { "id": "articles-20", "credits": 20, "amount_eur": 9 },
+    { "id": "articles-50", "credits": 50, "amount_eur": 19 },
+    { "id": "articles-100", "credits": 100, "amount_eur": 39 }
+  ],
+  "notes": "Prices for article packs awaited owner confirmation on 2026-12-09."
+}

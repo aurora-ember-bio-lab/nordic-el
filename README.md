@@ -36,10 +36,11 @@ Paid: uncached topic search and full-text retrieval (1 credit each). Free: cache
 | `C-c n T` | `nordic-template-new` | Create a note from one of 10 free starter templates |
 | `C-c n P` | `nordic-premium-templates` | List locked premium templates and their modules |
 | `C-c n U` | `nordic-university-preset-list` | List university formatting presets |
+| `C-c n L` | `nordic-latin-template-list` | List Latin-aware free and premium templates |
 
 ## Starter templates (free, Core)
 
-Twelve free templates: IEEE Paper, arXiv Preprint, Elsevier/Springer Article, Systematic Review, Grant Proposal, Thesis, Defense Slides, RFC/ADR, System Design Spec, Academic & Tech CV, Clinical Case Report (CARE) and Bio-Lab Microbiology Log. Metadata lives in `templates/core.json` (id, name, audience, category, `i18n_key`, description, body) and is ready for translation into 16 languages — 15 modern ones plus Latin. Twenty-two premium templates are locked and linked to Search, Publication, Team or the Bio/Med & Classical pack. `presets/universities.json` stores formatting presets for Dublin/TCD-compatible, UCD, UCC, Oxford and ETH Zurich; no institutional logos are bundled.
+Twelve free templates: IEEE Paper, arXiv Preprint, Elsevier/Springer Article, Systematic Review, Grant Proposal, Thesis, Defense Slides, RFC/ADR, System Design Spec, Academic & Tech CV, Clinical Case Report (CARE) and Bio-Lab Microbiology Log. Metadata lives in `templates/core.json` (id, name, audience, category, `i18n_key`, description, body) and is ready for translation into 16 languages — 15 modern ones plus Latin. Twenty-two premium templates are locked and linked to Search, Publication, Team or the Bio/Med & Classical pack. `presets/universities.json` stores formatting presets for Dublin/TCD-compatible, UCD, UCC, Oxford and ETH Zurich; no institutional logos are bundled. Six templates carry `latin_support: true` (Clinical Case Report, Bio-Lab Log, Pharma Protocol, Taxonomic Description, Astronomical Catalog, Critical Edition) and are filterable with `C-c n L`. `pricing.json` records the tier model: 350 free SEO templates, 100 single templates at EUR 9-14, 50 bundles at EUR 19-29, Pro Pass EUR 15/month or EUR 129/year, and a Lab license EUR 490-1490. Checkout is account-bound Stripe, never guest one-click.
 
 ## Vault layout
 
