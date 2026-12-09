@@ -10,7 +10,11 @@
       "count_target": 350,
       "price": 0,
       "purpose": "SEO acquisition for researchers, thesis students, developers and medical/bio audiences.",
-      "includes": ["raw .org/.tex source", "local compilation", "10 starter templates in nordic.el"]
+      "includes": [
+        "raw .org/.tex source",
+        "local compilation",
+        "10 starter templates in nordic.el"
+      ]
     },
     {
       "id": "single_pro",
@@ -35,7 +39,10 @@
       "name": "NordicLab Pro Pass",
       "price_month": 15,
       "price_year": 129,
-      "purpose": "All templates plus unlimited cloud PDF/DOCX compilation; anchor against single purchases."
+      "purpose": "All templates plus a fixed monthly compilation allowance; no unlimited tier.",
+      "unlimited": false,
+      "monthly_credits": null,
+      "note": "Exact monthly allowance to be specified before enabling Stripe products."
     },
     {
       "id": "lab_license",
@@ -43,7 +50,9 @@
       "price_min": 490,
       "price_max": 1490,
       "seats": 15,
-      "purpose": "B2B department license with a custom university template; no institutional logos bundled."
+      "purpose": "B2B department license with a custom university template; no institutional logos bundled.",
+      "unlimited": false,
+      "note": "Shared team quota; no unlimited usage."
     }
   ],
   "checkout": {
@@ -54,9 +63,21 @@
     "urgency_copy": "Verified against 2026 requirements - instant PDF/DOCX compilation."
   },
   "article_packs": [
-    { "id": "articles-20", "credits": 20, "amount_eur": 9 },
-    { "id": "articles-50", "credits": 50, "amount_eur": 19 },
-    { "id": "articles-100", "credits": 100, "amount_eur": 39 }
+    {
+      "id": "articles-20",
+      "credits": 20,
+      "amount_eur": 9
+    },
+    {
+      "id": "articles-50",
+      "credits": 50,
+      "amount_eur": 19
+    },
+    {
+      "id": "articles-100",
+      "credits": 100,
+      "amount_eur": 39
+    }
   ],
-  "notes": "Owner decision 2026-12-09: do NOT change generator/article-pack prices (20/50/100 credits at EUR 9/19/39). Template prices above are recorded for review only; no separate Stripe products or charges for individual templates are enabled. Require careful, explicit approval before enabling template charges."
+  "notes": "Owner confirmed tariffs on 2026-12-09: no unlimited plan anywhere. Generator/article-pack prices (20/50/100 credits at EUR 9/19/39) unchanged. Template charges remain disabled until explicit approval."
 }
