@@ -1,0 +1,116 @@
+{
+  "version": "0.1",
+  "languages": ["en", "fr", "de", "es", "it", "pt", "nl", "pl", "ru", "uk", "cs", "sv", "tr", "zh", "ja"],
+  "free": [
+    {
+      "id": "ieee-paper",
+      "name": "IEEE Conference / Journal Paper",
+      "audience": "researchers",
+      "category": "paper",
+      "i18n_key": "template.ieee_paper",
+      "description": "Two-column IEEE paper with tables and figures.",
+      "body": "#+TITLE: IEEE Paper\n* Abstract\n* Introduction\n* Related Work\n* Method\n* Results\n  | Metric | Baseline | Ours |\n  |--------+----------+------|\n* Discussion\n* Conclusion\n* References\n"
+    },
+    {
+      "id": "arxiv-preprint",
+      "name": "arXiv Preprint",
+      "audience": "researchers",
+      "category": "preprint",
+      "i18n_key": "template.arxiv_preprint",
+      "description": "Clean preprint layout with citation placeholders.",
+      "body": "#+TITLE: arXiv Preprint\n* Abstract\n* Introduction\n* Background\n* Method\n* Experiments\n* Conclusion\n* References\n[INSERT DOI] [INSERT ARXIV_ID]\n"
+    },
+    {
+      "id": "elsevier-springer-article",
+      "name": "Elsevier / Springer Standard Article",
+      "audience": "researchers",
+      "category": "article",
+      "i18n_key": "template.elsevier_springer",
+      "description": "Single-column article with IMRaD structure.",
+      "body": "#+TITLE: Standard Article\n* Abstract\n* Introduction\n* Methodology\n* Results\n* Discussion\n* Conclusion\n* References\n"
+    },
+    {
+      "id": "systematic-review",
+      "name": "Systematic Literature Review",
+      "audience": "researchers",
+      "category": "review",
+      "i18n_key": "template.systematic_review",
+      "description": "Comparison table fed by the Search module.",
+      "body": "#+TITLE: Systematic Review\n* Protocol\n* Search Strategy\n* Inclusion Criteria\n* Comparison Table\n  | Source | Claim | Evidence | BibTeX |\n  |--------|-------|----------|--------|\n* Synthesis\n* Conclusion\n"
+    },
+    {
+      "id": "grant-proposal",
+      "name": "Research Grant Proposal",
+      "audience": "pi_labs",
+      "category": "grant",
+      "i18n_key": "template.grant_proposal",
+      "description": "Horizon Europe / ERC / NSF style proposal.",
+      "body": "#+TITLE: Grant Proposal\n* Executive Summary\n* Objectives\n* State of the Art\n* Work Plan\n* Budget\n* Impact\n* References\n"
+    },
+    {
+      "id": "thesis",
+      "name": "Master's / Bachelor's Thesis",
+      "audience": "students",
+      "category": "thesis",
+      "i18n_key": "template.thesis",
+      "description": "Thesis with title page, TOC, abbreviations and BibTeX.",
+      "body": "#+TITLE: Thesis\n#+OPTIONS: toc:t\n* Abstract\n* Abbreviations\n* Introduction\n* Literature Review\n* Methods\n* Results\n* Conclusion\n* Bibliography\n[INSERT BIBLIOGRAPHY]\n"
+    },
+    {
+      "id": "defense-slides",
+      "name": "Academic Defense Presentation",
+      "audience": "students",
+      "category": "slides",
+      "i18n_key": "template.defense_slides",
+      "description": "Beamer / pptx export from Org headings.",
+      "body": "#+TITLE: Defense Presentation\n* Problem\n* Research Question\n* Methods\n* Results\n* Contribution\n* Future Work\n"
+    },
+    {
+      "id": "rfc-adr",
+      "name": "Technical RFC / Architecture Decision Record",
+      "audience": "developers",
+      "category": "engineering",
+      "i18n_key": "template.rfc_adr",
+      "description": "ADR format for engineering teams.",
+      "body": "#+TITLE: ADR\n* Status\n* Context\n* Decision\n* Consequences\n* Alternatives\n* References\n"
+    },
+    {
+      "id": "system-design-spec",
+      "name": "Software System Design & API Specification",
+      "audience": "developers",
+      "category": "engineering",
+      "i18n_key": "template.system_design",
+      "description": "Turn notes and code into a client-ready spec.",
+      "body": "#+TITLE: System Design\n* Overview\n* Architecture\n* Data Model\n* API Endpoints\n* Security\n* Deployment\n* Open Questions\n"
+    },
+    {
+      "id": "academic-tech-cv",
+      "name": "Academic & Tech CV",
+      "audience": "everyone",
+      "category": "cv",
+      "i18n_key": "template.academic_cv",
+      "description": "CV with automatic publication import from .bib.",
+      "body": "#+TITLE: Curriculum Vitae\n* Contact\n* Education\n* Publications\n[INSERT BIBLIOGRAPHY]\n* Projects\n* Skills\n"
+    }
+  ],
+  "locked": [
+    {"id": "nature-submission", "name": "Nature Submission Kit", "i18n_key": "template.nature", "bundle": "publication", "audience": "researchers"},
+    {"id": "science-submission", "name": "Science Submission Kit", "i18n_key": "template.science", "bundle": "publication", "audience": "researchers"},
+    {"id": "cell-submission", "name": "Cell Submission Kit", "i18n_key": "template.cell", "bundle": "publication", "audience": "researchers"},
+    {"id": "mit-thesis", "name": "MIT Thesis Style", "i18n_key": "template.mit_thesis", "bundle": "publication", "audience": "students"},
+    {"id": "oxford-thesis", "name": "Oxford Thesis Style", "i18n_key": "template.oxford_thesis", "bundle": "publication", "audience": "students"},
+    {"id": "trinity-thesis", "name": "Trinity Thesis Style", "i18n_key": "template.trinity_thesis", "bundle": "publication", "audience": "students"},
+    {"id": "springer-lncs", "name": "Springer LNCS Layout", "i18n_key": "template.lncs", "bundle": "publication", "audience": "researchers"},
+    {"id": "acm-proceedings", "name": "ACM Proceedings Layout", "i18n_key": "template.acm", "bundle": "publication", "audience": "developers"},
+    {"id": "patent-draft", "name": "Patent Application Draft", "i18n_key": "template.patent", "bundle": "publication", "audience": "researchers"},
+    {"id": "horizon-europe", "name": "Horizon Europe Full Proposal", "i18n_key": "template.horizon", "bundle": "team", "audience": "pi_labs"},
+    {"id": "nsf-proposal", "name": "NSF Proposal Pack", "i18n_key": "template.nsf", "bundle": "team", "audience": "pi_labs"},
+    {"id": "systematic-review-plus", "name": "PRISMA Review Kit", "i18n_key": "template.prisma", "bundle": "search", "audience": "researchers"},
+    {"id": "meta-analysis", "name": "Meta-Analysis Pack", "i18n_key": "template.meta_analysis", "bundle": "search", "audience": "researchers"},
+    {"id": "lab-protocol", "name": "Lab Protocol Pack", "i18n_key": "template.lab_protocol", "bundle": "team", "audience": "researchers"},
+    {"id": "beamer-theme-pack", "name": "Beamer / PPTX Theme Pack", "i18n_key": "template.beamer_pack", "bundle": "publication", "audience": "students"},
+    {"id": "poster-a0", "name": "Research Poster A0 / A1", "i18n_key": "template.poster", "bundle": "publication", "audience": "researchers"},
+    {"id": "industrial-report", "name": "Industrial Technical Report", "i18n_key": "template.industrial_report", "bundle": "team", "audience": "developers"},
+    {"id": "grant-budget", "name": "Grant Budget Workbook", "i18n_key": "template.grant_budget", "bundle": "team", "audience": "pi_labs"}
+  ]
+}

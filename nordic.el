@@ -26,6 +26,60 @@
   (make-sparse-keymap)
   "Prefix keymap for Nordic commands.")
 
+(defcustom nordic-template-catalog-file nil
+  "Path to templates/core.json.  When nil, look next to nordic.el."
+  :type '(choice (const :tag "Auto" nil) file)
+  :group 'nordic)
+
+(defvar nordic--template-cache nil)
+
+(defun nordic--template-catalog ()
+  "Return the template catalog as a hash table."
+  (or nordic--template-cache
+      (let* ((file (or nordic-template-catalog-file
+                       (let ((lib (locate-library "nordic")))
+                         (and lib (expand-file-name "templates/core.json"
+                                                    (file-name-directory lib))))))
+             (raw (and file (file-exists-p file)
+                       (with-temp-buffer (insert-file-contents file) (buffer-string)))))
+        (unless raw (error "Nordic template catalog not found: %s" file))
+        (setq nordic--template-cache
+              (json-parse-string raw :object-type 'hash-table :array-type 'list)))))
+
+(defun nordic--template-entries (key)
+  "Return template entries under KEY from the catalog."
+  (or (gethash key (nordic--template-catalog)) nil))
+
+(defun nordic-template-new (name)
+  "Create a note from the free template NAME in the current project."
+  (interactive (list (completing-read "Template: "
+                                     (mapcar (lambda (t) (gethash "name" t))
+                                             (nordic--template-entries "free"))
+                                     nil t)))
+  (let* ((entry (seq-find (lambda (t) (string= (gethash "name" t) name))
+                          (nordic--template-entries "free")))
+         (slug (and entry (nordic-vault-cache-key (gethash "id" entry))))
+         (project (nordic--project))
+         (path (expand-file-name (format "notes/%s.org" slug)
+                                 (nordic-vault-project-dir project))))
+    (unless entry (user-error "Unknown template: %s" name))
+    (nordic-vault--write-file path (or (gethash "body" entry) ""))
+    (find-file path)
+    (message "Nordic: created %s" path)))
+
+(defun nordic-premium-templates ()
+  "List locked premium templates and their modules."
+  (interactive)
+  (let ((lines (mapcar (lambda (t)
+                         (format "[LOCKED:%s] %s" (or (gethash "bundle" t) "pro")
+                                 (gethash "name" t)))
+                       (nordic--template-entries "locked"))))
+    (with-current-buffer (get-buffer-create "*Nordic premium templates*")
+      (erase-buffer)
+      (insert (mapconcat #'identity lines "\n"))
+      (goto-char (point-min))
+      (display-buffer (current-buffer)))))
+
 (defvar nordic-mode-map
   (let ((map (make-sparse-keymap)))
     (define-prefix-command 'nordic-prefix-map)
@@ -44,6 +98,8 @@
 (define-key nordic-prefix-map "p" #'nordic-publish-current)
 (define-key nordic-prefix-map "t" #'nordic-team-sync-current)
 (define-key nordic-prefix-map "r" #'nordic-review-note-current)
+(define-key nordic-prefix-map "T" #'nordic-template-new)
+(define-key nordic-prefix-map "P" #'nordic-premium-templates)
 
 ;;;###autoload
 (define-minor-mode nordic-mode

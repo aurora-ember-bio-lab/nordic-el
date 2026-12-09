@@ -33,6 +33,12 @@ Paid: uncached topic search and full-text retrieval (1 credit each). Free: cache
 | `C-c n p` | `nordic-publish-current` | Submit a publication job (background polling) |
 | `C-c n t` | `nordic-team-sync-current` | Git pull --rebase + push |
 | `C-c n r` | `nordic-review-note-current` | Add a PI margin note (stripped on publish) |
+| `C-c n T` | `nordic-template-new` | Create a note from one of 10 free starter templates |
+| `C-c n P` | `nordic-premium-templates` | List locked premium templates and their modules |
+
+## Starter templates (free, Core)
+
+IEEE Paper, arXiv Preprint, Elsevier/Springer Article, Systematic Review, Grant Proposal, Thesis, Defense Slides, RFC/ADR, System Design Spec, Academic & Tech CV. Metadata lives in `templates/core.json` (id, name, audience, category, `i18n_key`, description, body) and is ready for translation into 15 languages. Eighteen premium templates are listed with locks and linked to the Search, Publication or Team modules.
 
 ## Vault layout
 

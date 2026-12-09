@@ -101,6 +101,20 @@
       (should (string-match-p "checkout.example"
                               (gethash "url" (plist-get checkout :data)))))))
 
+(ert-deftest nordic-test-template-catalog ()
+  (let ((nordic-template-catalog-file "/tmp/nordic-el-test/templates/core.json")
+        (nordic--template-cache nil)
+        (nordic-vault-root nordic-test-root))
+    (should (= 10 (length (nordic--template-entries "free"))))
+    (should (= 18 (length (nordic--template-entries "locked"))))
+    (nordic-vault-create-project "tpl" "Templates")
+    (nordic-template-new "IEEE Conference / Journal Paper")
+    (let ((content (nordic-vault--read-file
+                    (expand-file-name "notes/ieee-paper.org"
+                                      (nordic-vault-project-dir "tpl")))))
+      (should (string-match-p "IEEE Paper" content))
+      (should (string-match-p "Abstract" content)))))
+
 (ert-deftest nordic-test-fulltext-api ()
   (let ((nordic-api-request-function #'nordic-test-fake-http)
         (nordic-api-token "fake-token")
