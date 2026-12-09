@@ -31,6 +31,11 @@
   :type '(choice (const :tag "Auto" nil) file)
   :group 'nordic)
 
+(defcustom nordic-university-presets-file nil
+  "Path to presets/universities.json.  When nil, look next to nordic.el."
+  :type '(choice (const :tag "Auto" nil) file)
+  :group 'nordic)
+
 (defvar nordic--template-cache nil)
 
 (defun nordic--template-catalog ()
@@ -49,6 +54,31 @@
 (defun nordic--template-entries (key)
   "Return template entries under KEY from the catalog."
   (or (gethash key (nordic--template-catalog)) nil))
+
+(defun nordic-university-presets ()
+  "Return the university formatting presets as a hash table."
+  (let* ((file (or nordic-university-presets-file
+                   (let ((lib (locate-library "nordic")))
+                     (and lib (expand-file-name "presets/universities.json"
+                                                (file-name-directory lib))))))
+         (raw (and file (file-exists-p file)
+                   (with-temp-buffer (insert-file-contents file) (buffer-string)))))
+    (when raw
+      (json-parse-string raw :object-type 'hash-table :array-type 'list))))
+
+(defun nordic-university-preset-list ()
+  "Show available university formatting presets."
+  (interactive)
+  (let* ((presets (nordic-university-presets))
+         (items (or (and presets (gethash "presets" presets)) nil))
+         (lines (mapcar (lambda (p) (format "%s — %s" (gethash "id" p) (gethash "name" p))) items)))
+    (if (not lines)
+        (message "Nordic: no university presets found")
+      (with-current-buffer (get-buffer-create "*Nordic university presets*")
+        (erase-buffer)
+        (insert (mapconcat #'identity lines "\n"))
+        (goto-char (point-min))
+        (display-buffer (current-buffer))))))
 
 (defun nordic-template-new (name)
   "Create a note from the free template NAME in the current project."
@@ -100,6 +130,7 @@
 (define-key nordic-prefix-map "r" #'nordic-review-note-current)
 (define-key nordic-prefix-map "T" #'nordic-template-new)
 (define-key nordic-prefix-map "P" #'nordic-premium-templates)
+(define-key nordic-prefix-map "U" #'nordic-university-preset-list)
 
 ;;;###autoload
 (define-minor-mode nordic-mode

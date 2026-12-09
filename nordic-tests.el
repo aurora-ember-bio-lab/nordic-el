@@ -103,10 +103,13 @@
 
 (ert-deftest nordic-test-template-catalog ()
   (let ((nordic-template-catalog-file "/tmp/nordic-el-test/templates/core.json")
+        (nordic-university-presets-file "/tmp/nordic-el-test/presets/universities.json")
         (nordic--template-cache nil)
         (nordic-vault-root nordic-test-root))
-    (should (= 10 (length (nordic--template-entries "free"))))
-    (should (= 18 (length (nordic--template-entries "locked"))))
+    (should (= 12 (length (nordic--template-entries "free"))))
+    (should (= 22 (length (nordic--template-entries "locked"))))
+    (should (= 16 (length (gethash "languages" (nordic--template-catalog)))))
+    (should (= 5 (length (gethash "presets" (nordic-university-presets)))))
     (nordic-vault-create-project "tpl" "Templates")
     (nordic-template-new "IEEE Conference / Journal Paper")
     (let ((content (nordic-vault--read-file

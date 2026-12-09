@@ -1,0 +1,73 @@
+{
+  "version": "0.1",
+  "note": "Formatting presets derived from published university guidelines. No institutional logos or crests are bundled; students insert their own at compile time.",
+  "presets": [
+    {
+      "id": "dublin-tcd-compatible",
+      "name": "Dublin Academic / TCD-Compatible Thesis Style",
+      "page": "A4",
+      "duplex": false,
+      "margins_mm": { "left": 35, "right": 20, "top": 20, "bottom": 20 },
+      "font": "black serif or sans, >=10pt (12pt recommended)",
+      "line_spacing": "1.5 or 2.0",
+      "abstract_words_max": null,
+      "abstract_pages_max": 2,
+      "required_blocks": ["title page", "signed Declaration", "Summary/Abstract"],
+      "word_limits": { "phd": 100000, "msc_mlitt": 60000 },
+      "sources": [
+        "https://www.tcd.ie/identity/templates/",
+        "https://www.tcd.ie/media/tcd/graduate-studies/pdfs/theses-submission-guidelines-word-version-2025.pdf"
+      ]
+    },
+    {
+      "id": "ucd-thesis",
+      "name": "UCD Thesis Style",
+      "page": "A4",
+      "duplex": false,
+      "margins_mm": { "left": 30, "right": 20, "top": 20, "bottom": 20 },
+      "font": "sans-serif >=11pt, footnotes >=9pt",
+      "line_spacing": "1.5 (quotes and footnotes 1.0)",
+      "abstract_words_max": 300,
+      "required_blocks": ["title page", "table of contents", "Collaborations list", "roman front matter"],
+      "sources": ["https://www.ucd.ie/graduateschool/"]
+    },
+    {
+      "id": "ucc-thesis",
+      "name": "UCC Thesis Style",
+      "page": "A4",
+      "duplex": true,
+      "margins_mm": { "left": 40, "right": 25, "top": 25, "bottom": 25 },
+      "font": "Times New Roman / classic serif 12pt",
+      "line_spacing": "1.5 or 2.0",
+      "abstract_words_max": 600,
+      "required_blocks": ["title page", "table of contents", "signed plagiarism declaration", "IP agreement"],
+      "sources": ["https://www.ucc.ie/en/graduateoffice/"]
+    },
+    {
+      "id": "oxford-thesis",
+      "name": "Oxford Thesis Style",
+      "page": "A4",
+      "duplex": true,
+      "margins_mm": { "left": 40, "right": 25, "top": 20, "bottom": 20 },
+      "font": "Times New Roman / Garamond 12pt (min 11pt), footnotes 10pt",
+      "line_spacing": "2.0 (footnotes 1.0)",
+      "abstract_words_max": 300,
+      "required_blocks": ["title page with College", "table of contents", "Declaration"],
+      "sources": ["https://www.ox.ac.uk/research/research-degree-thesis-submission"]
+    },
+    {
+      "id": "eth-zurich-thesis",
+      "name": "ETH Zurich Thesis Style",
+      "page": "A4",
+      "duplex": true,
+      "margins_mm": { "left": 30, "right": 25, "top": 25, "bottom": 25 },
+      "binding_correction_mm": 6,
+      "font": "Computer Modern / Latin Modern 10-11pt",
+      "line_spacing": "1.15-1.25",
+      "abstract_pages_max": 2,
+      "abstract_languages": ["en", "de"],
+      "required_blocks": ["title page with Examiner and Co-examiner", "Declaration", "CV at end", "Zusammenfassung"],
+      "sources": ["https://ethz.ch/en.html"]
+    }
+  ]
+}

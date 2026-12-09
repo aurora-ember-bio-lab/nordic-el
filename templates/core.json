@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "languages": ["en", "fr", "de", "es", "it", "pt", "nl", "pl", "ru", "uk", "cs", "sv", "tr", "zh", "ja"],
+  "languages": ["en", "fr", "de", "es", "it", "pt", "nl", "pl", "ru", "uk", "cs", "sv", "tr", "zh", "ja", "la"],
   "free": [
     {
       "id": "ieee-paper",
@@ -91,6 +91,24 @@
       "i18n_key": "template.academic_cv",
       "description": "CV with automatic publication import from .bib.",
       "body": "#+TITLE: Curriculum Vitae\n* Contact\n* Education\n* Publications\n[INSERT BIBLIOGRAPHY]\n* Projects\n* Skills\n"
+    },
+    {
+      "id": "clinical-case-report",
+      "name": "Clinical Case Report (CARE)",
+      "audience": "researchers",
+      "category": "medical",
+      "i18n_key": "template.clinical_case",
+      "description": "CARE-standard case report with Terminologia Anatomica macros.",
+      "body": "#+TITLE: Clinical Case Report\n* Abstract\n* Introduction\n* Case Presentation\n  - Anatomical terms: [INSERT TERMINOLOGIA ANATOMICA]\n* Investigations\n* Differential Diagnosis\n* Treatment\n* Outcome\n* Discussion\n* References\n"
+    },
+    {
+      "id": "bio-lab-log",
+      "name": "Bio-Lab Experiment & Microbiology Log",
+      "audience": "researchers",
+      "category": "laboratory",
+      "i18n_key": "template.bio_lab_log",
+      "description": "Lab notebook for strains, media and culture results.",
+      "body": "#+TITLE: Microbiology Log\n* Strain\n* Medium\n* Culture Conditions\n* Observations\n* Results\n* PubMed Links\n[INSERT DOI] [INSERT PMID]\n"
     }
   ],
   "locked": [
@@ -111,6 +129,10 @@
     {"id": "beamer-theme-pack", "name": "Beamer / PPTX Theme Pack", "i18n_key": "template.beamer_pack", "bundle": "publication", "audience": "students"},
     {"id": "poster-a0", "name": "Research Poster A0 / A1", "i18n_key": "template.poster", "bundle": "publication", "audience": "researchers"},
     {"id": "industrial-report", "name": "Industrial Technical Report", "i18n_key": "template.industrial_report", "bundle": "team", "audience": "developers"},
-    {"id": "grant-budget", "name": "Grant Budget Workbook", "i18n_key": "template.grant_budget", "bundle": "team", "audience": "pi_labs"}
+    {"id": "grant-budget", "name": "Grant Budget Workbook", "i18n_key": "template.grant_budget", "bundle": "team", "audience": "pi_labs"},
+    {"id": "pharma-protocol", "name": "Pharmacological & Formulation Protocol", "i18n_key": "template.pharma_protocol", "bundle": "biomed-classical", "audience": "researchers"},
+    {"id": "taxonomic-description", "name": "Taxonomic Description & Species Paper", "i18n_key": "template.taxonomy", "bundle": "biomed-classical", "audience": "researchers"},
+    {"id": "astronomical-catalog", "name": "Astronomical Catalog & Observation Note", "i18n_key": "template.astronomy", "bundle": "biomed-classical", "audience": "researchers"},
+    {"id": "critical-edition", "name": "Critical Edition & Archival Manuscript", "i18n_key": "template.critical_edition", "bundle": "biomed-classical", "audience": "researchers"}
   ]
 }
